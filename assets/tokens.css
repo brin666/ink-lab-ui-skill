@@ -1,0 +1,83 @@
+/* ==========================================================================
+ * Ink Lab UI · 纸墨课堂教具组件库 · Design Tokens v1.0
+ * 统一来源：物质运输、质壁分离、B12 细胞衰老与官网 lab.brin666.site
+ * ========================================================================== */
+
+:root {
+  /* 纸面层级 (Paper Surfaces) */
+  --il-paper: #f7f2e7;          /* 课堂工作台主纸底 */
+  --il-paper-portal: #f6efe2;   /* 官网与宣传展台暖纸底 */
+  --il-paper-2: #fbf8f1;        /* 轻纸次级表面 */
+  --il-card: #fffaf0;           /* 工作台卡片表面 */
+  --il-card-portal: #fffdf7;    /* 展台/标本卡片表面 */
+  --il-field: #f3eddf;          /* 3D / SVG 观察窗清屏底色 */
+  --il-cream: #fff4d6;          /* 暖奶油辅助块与胶囊底 */
+
+  /* 墨线与字色 (Ink Hierarchy) */
+  --il-ink: #231e16;            /* 工作台主墨线与正文 */
+  --il-ink-portal: #2f251c;     /* 官网与展台深墨 */
+  --il-ink-art: #241b14;        /* 插图外轮廓 */
+  --il-ink-2: #5b4d3f;          /* 次要说明文字 */
+  --il-ink-3: #8a7764;          /* 眉标/辅助标注 */
+  --il-line: #cdbfa4;           /* 工作台分隔线 */
+  --il-line-portal: #ddd0b9;    /* 官网细框线 */
+  --il-line-soft: #e9dfcc;      /* 浅分割线 */
+
+  /* 语义与学科点缀色 (Semantic & Organelle Accents) */
+  --il-yellow: #f4b829;         /* 主操作与当前步骤胶囊 */
+  --il-yellow-hover: #ffc647;   /* 主操作悬停 */
+  --il-yellow-dark: #d39a12;    /* 强调深黄 */
+  --il-ochre: #c98a1b;          /* 官网烧瓶与暖赭强调 */
+  --il-ochre-l: #f3e3c0;        /* 标题高亮笔触与完成态底 */
+  --il-sage: #486344;           /* 植物/衰老青绿 */
+  --il-sage-l: #c3d4bc;         /* 和纸青绿胶带 */
+  --il-purple: #8e3f8c;         /* 细胞核/质壁分离紫 */
+  --il-purple-l: #decce0;       /* 和纸淡紫胶带 */
+  --il-terracotta: #ba6b62;     /* 线粒体/细胞呼吸陶红 */
+  --il-terracotta-l: #ecd0c0;   /* 和纸陶红胶带 */
+  --il-water: #dce7ea;          /* 溶液/清水浅蓝 */
+  --il-steel: #dce5ef;          /* 物理器械蓝灰 */
+  --il-night: #18222a;          /* 基因表达深墨蓝 */
+
+  /* 状态色 (Feedback States) */
+  --il-ok: #2f6b45;
+  --il-ok-bg: #e7f0d8;
+  --il-warn: #8a3b2a;
+  --il-warn-bg: #f8dcd4;
+  --il-info-bg: #e4eef0;
+  --il-model-bg: #efe0f0;
+  --il-focus: #385d83;
+
+  /* 阴影与排线纹理 (Shadows & Hatching) */
+  --il-shadow-blue: rgba(75, 90, 143, 0.38);
+  --il-shadow-card: 5px 5px 0 var(--il-shadow-blue);
+  --il-shadow-btn: 2px 2px 0 var(--il-ink);
+  --il-shadow-btn-lg: 3px 3px 0 var(--il-ink);
+  --il-shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 1px 2px rgba(60, 40, 20, 0.08), 0 10px 24px -12px rgba(60, 40, 20, 0.28);
+  --il-shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 2px 4px rgba(60, 40, 20, 0.08), 0 26px 40px -18px rgba(60, 40, 20, 0.38);
+  --il-hatch: repeating-linear-gradient(-45deg, rgba(35, 30, 22, 0.34) 0 1px, transparent 1px 5px);
+
+  /* 圆角与描边 (Radii & Strokes) */
+  --il-r-card: 1.1rem;
+  --il-r-viewport: 0.85rem;
+  --il-r-ctrl: 0.75rem;
+  --il-r-pill: 999px;
+  --il-bw-card: 2px;
+  --il-bw-viewport: 1.8px;
+  --il-bw-ctrl: 1.6px;
+
+  /* 字体与动效曲线 (Typography & Motion) */
+  --il-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --il-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --il-mono: "Source Code Pro", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --il-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --il-soft: cubic-bezier(0.22, 0.85, 0.25, 1);
+
+  /* 低对比纸纹 SVG Data URI（不影响投影辨识度） */
+  --il-paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .068 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+}
+
+html[lang="en"] {
+  --il-serif: Georgia, "Times New Roman", serif;
+  --il-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}

@@ -1,0 +1,3055 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ink Lab UI · 纸墨课堂教具组件库 v1.0</title>
+  <style>
+/* ==========================================================================
+ * Ink Lab UI · 纸墨课堂教具组件库 · Design Tokens v1.0
+ * 统一来源：物质运输、质壁分离、B12 细胞衰老与官网 lab.brin666.site
+ * ========================================================================== */
+
+:root {
+  /* 纸面层级 (Paper Surfaces) */
+  --il-paper: #f7f2e7;          /* 课堂工作台主纸底 */
+  --il-paper-portal: #f6efe2;   /* 官网与宣传展台暖纸底 */
+  --il-paper-2: #fbf8f1;        /* 轻纸次级表面 */
+  --il-card: #fffaf0;           /* 工作台卡片表面 */
+  --il-card-portal: #fffdf7;    /* 展台/标本卡片表面 */
+  --il-field: #f3eddf;          /* 3D / SVG 观察窗清屏底色 */
+  --il-cream: #fff4d6;          /* 暖奶油辅助块与胶囊底 */
+
+  /* 墨线与字色 (Ink Hierarchy) */
+  --il-ink: #231e16;            /* 工作台主墨线与正文 */
+  --il-ink-portal: #2f251c;     /* 官网与展台深墨 */
+  --il-ink-art: #241b14;        /* 插图外轮廓 */
+  --il-ink-2: #5b4d3f;          /* 次要说明文字 */
+  --il-ink-3: #8a7764;          /* 眉标/辅助标注 */
+  --il-line: #cdbfa4;           /* 工作台分隔线 */
+  --il-line-portal: #ddd0b9;    /* 官网细框线 */
+  --il-line-soft: #e9dfcc;      /* 浅分割线 */
+
+  /* 语义与学科点缀色 (Semantic & Organelle Accents) */
+  --il-yellow: #f4b829;         /* 主操作与当前步骤胶囊 */
+  --il-yellow-hover: #ffc647;   /* 主操作悬停 */
+  --il-yellow-dark: #d39a12;    /* 强调深黄 */
+  --il-ochre: #c98a1b;          /* 官网烧瓶与暖赭强调 */
+  --il-ochre-l: #f3e3c0;        /* 标题高亮笔触与完成态底 */
+  --il-sage: #486344;           /* 植物/衰老青绿 */
+  --il-sage-l: #c3d4bc;         /* 和纸青绿胶带 */
+  --il-purple: #8e3f8c;         /* 细胞核/质壁分离紫 */
+  --il-purple-l: #decce0;       /* 和纸淡紫胶带 */
+  --il-terracotta: #ba6b62;     /* 线粒体/细胞呼吸陶红 */
+  --il-terracotta-l: #ecd0c0;   /* 和纸陶红胶带 */
+  --il-water: #dce7ea;          /* 溶液/清水浅蓝 */
+  --il-steel: #dce5ef;          /* 物理器械蓝灰 */
+  --il-night: #18222a;          /* 基因表达深墨蓝 */
+
+  /* 状态色 (Feedback States) */
+  --il-ok: #2f6b45;
+  --il-ok-bg: #e7f0d8;
+  --il-warn: #8a3b2a;
+  --il-warn-bg: #f8dcd4;
+  --il-info-bg: #e4eef0;
+  --il-model-bg: #efe0f0;
+  --il-focus: #385d83;
+
+  /* 阴影与排线纹理 (Shadows & Hatching) */
+  --il-shadow-blue: rgba(75, 90, 143, 0.38);
+  --il-shadow-card: 5px 5px 0 var(--il-shadow-blue);
+  --il-shadow-btn: 2px 2px 0 var(--il-ink);
+  --il-shadow-btn-lg: 3px 3px 0 var(--il-ink);
+  --il-shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 1px 2px rgba(60, 40, 20, 0.08), 0 10px 24px -12px rgba(60, 40, 20, 0.28);
+  --il-shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 2px 4px rgba(60, 40, 20, 0.08), 0 26px 40px -18px rgba(60, 40, 20, 0.38);
+  --il-hatch: repeating-linear-gradient(-45deg, rgba(35, 30, 22, 0.34) 0 1px, transparent 1px 5px);
+
+  /* 圆角与描边 (Radii & Strokes) */
+  --il-r-card: 1.1rem;
+  --il-r-viewport: 0.85rem;
+  --il-r-ctrl: 0.75rem;
+  --il-r-pill: 999px;
+  --il-bw-card: 2px;
+  --il-bw-viewport: 1.8px;
+  --il-bw-ctrl: 1.6px;
+
+  /* 字体与动效曲线 (Typography & Motion) */
+  --il-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --il-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --il-mono: "Source Code Pro", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --il-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --il-soft: cubic-bezier(0.22, 0.85, 0.25, 1);
+
+  /* 低对比纸纹 SVG Data URI（不影响投影辨识度） */
+  --il-paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .068 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+}
+
+html[lang="en"] {
+  --il-serif: Georgia, "Times New Roman", serif;
+  --il-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+</style>
+  <style>
+/* ==========================================================================
+ * Ink Lab UI · 纸墨课堂教具组件库 · Core Components v1.0
+ * 零外部依赖，涵盖：课堂工作台组件 + 官网展台/宣传卡组件 + 窄屏响应式 + 减少动效
+ * ========================================================================== */
+
+.il-root,
+.il-root *,
+.il-root *::before,
+.il-root *::after {
+  box-sizing: border-box;
+}
+
+.il-root [hidden] {
+  display: none !important;
+}
+
+/* ---------- 1. 纸面画布基础 ---------- */
+.il-paper-bg {
+  color: var(--il-ink);
+  font-family: var(--il-sans);
+  background-color: var(--il-paper);
+  background-image: var(--il-paper-grain);
+  -webkit-font-smoothing: antialiased;
+}
+
+.il-portal-bg {
+  color: var(--il-ink-portal);
+  font-family: var(--il-sans);
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(255, 236, 196, 0.72), transparent 60%),
+    radial-gradient(860px 480px at -8% 30%, rgba(255, 246, 228, 0.88), transparent 60%),
+    var(--il-paper-grain),
+    var(--il-paper-portal);
+  -webkit-font-smoothing: antialiased;
+}
+
+.il-root :is(button, a, input, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--il-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- 2. 品牌烧瓶标与标题高亮笔触 ---------- */
+.il-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--il-ink);
+  font-family: var(--il-serif);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.il-brand-mark {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  color: var(--il-ink);
+}
+
+.il-brand-mark .il-liquid {
+  fill: var(--il-ochre);
+  transform-origin: 32px 48px;
+  animation: il-slosh 4.8s ease-in-out infinite;
+}
+
+@keyframes il-slosh {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg) translateY(0.5px); }
+}
+
+.il-highlight-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--il-serif);
+  font-weight: 900;
+  color: var(--il-ink-portal);
+  z-index: 1;
+}
+
+.il-highlight-title::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 1%;
+  bottom: 0.06em;
+  height: 0.24em;
+  background: var(--il-ochre-l);
+  border-radius: 4px;
+  transform: skew(-8deg);
+  z-index: -1;
+}
+
+.il-highlight-title.il-hl-sage::after {
+  background: var(--il-sage-l);
+}
+
+.il-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--il-ink-2);
+}
+
+.il-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--il-ochre);
+  box-shadow: 0 0 0 4px rgba(201, 138, 27, 0.18);
+}
+
+/* ---------- 3. 课堂顶栏与分步胶囊导航 ---------- */
+.il-topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding: 0.68rem 1.2rem 0.58rem;
+  background: rgba(247, 242, 231, 0.86);
+  border-bottom: 2px solid var(--il-ink);
+  position: relative;
+}
+
+.il-topbar.il-hatched::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 5px;
+  background: var(--il-hatch);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.il-topbar-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.il-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.58rem;
+  border-radius: var(--il-r-pill);
+  border: 1.5px solid var(--il-ink);
+  background: var(--il-cream);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--il-ink);
+}
+
+.il-status-pill.il-live::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #d94c38;
+  animation: il-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes il-pulse {
+  50% { opacity: 0.25; }
+}
+
+.il-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.il-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.72rem 0.28rem 0.36rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--il-r-pill);
+  background: transparent;
+  color: var(--il-ink-2);
+  font: 600 0.9rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.il-step b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  font: 700 0.8rem/1 var(--il-mono);
+  flex-shrink: 0;
+}
+
+.il-step:hover:not([aria-current="step"]):not(:disabled) {
+  background: #efe6d3;
+  color: var(--il-ink);
+}
+
+.il-step.is-past {
+  color: var(--il-ink);
+}
+
+.il-step.is-past b {
+  background: var(--il-ink);
+  color: var(--il-cream);
+  border-color: var(--il-ink);
+}
+
+.il-step[aria-current="step"],
+.il-step.is-current {
+  background: var(--il-yellow);
+  border-color: var(--il-ink);
+  box-shadow: var(--il-shadow-btn);
+  color: var(--il-ink);
+  font-weight: 800;
+}
+
+.il-step[aria-current="step"] b,
+.il-step.is-current b {
+  background: var(--il-cream);
+  color: var(--il-ink);
+  border-color: var(--il-ink);
+}
+
+.il-step:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.il-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ---------- 4. 触感按钮、胶囊、分段器 ---------- */
+.il-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 2.3rem;
+  padding: 0.38rem 0.92rem;
+  border: var(--il-bw-ctrl) solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  color: var(--il-ink);
+  box-shadow: var(--il-shadow-btn);
+  font: 700 0.9rem/1.25 var(--il-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.16s ease;
+}
+
+.il-btn:hover:not(:disabled) {
+  background: #f9edcf;
+}
+
+.il-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.il-btn[aria-pressed="true"],
+.il-btn.is-active {
+  background: var(--il-ink);
+  color: var(--il-cream);
+}
+
+.il-btn[aria-pressed="true"]:hover:not(:disabled),
+.il-btn.is-active:hover:not(:disabled) {
+  background: #3d3428;
+}
+
+.il-btn:disabled {
+  color: #817665;
+  background: #ece5d8;
+  border-color: #aa9e88;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.il-btn-primary {
+  background: var(--il-yellow);
+  border-width: 2px;
+  box-shadow: var(--il-shadow-btn-lg);
+  min-height: 2.65rem;
+  padding: 0.48rem 1.2rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.il-btn-primary:hover:not(:disabled) {
+  background: var(--il-yellow-hover);
+}
+
+.il-btn-primary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.il-btn-ink {
+  background: var(--il-ink-portal);
+  color: var(--il-card-portal);
+  border: 2px solid var(--il-ink);
+  border-radius: 12px;
+  padding: 0.62rem 1.25rem;
+  box-shadow: 0 5px 0 -2px #120d08, 0 12px 20px -10px rgba(30, 20, 10, 0.55);
+  transition: transform 0.22s var(--il-spring), box-shadow 0.2s ease, background 0.16s ease;
+}
+
+.il-btn-ink:hover:not(:disabled) {
+  background: #3d3126;
+  transform: translateY(-2px);
+}
+
+.il-btn-ink:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 -1px #120d08;
+}
+
+.il-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px solid var(--il-ink-portal);
+  border-radius: 12px;
+}
+
+.il-btn-ghost:hover:not(:disabled) {
+  background: rgba(47, 37, 28, 0.06);
+}
+
+.il-btn-sm {
+  min-height: 1.9rem;
+  padding: 0.22rem 0.68rem;
+  font-size: 0.82rem;
+}
+
+/* 分段切换控件 (Segmented Control) */
+.il-seg {
+  display: inline-flex;
+  border: 1.8px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  box-shadow: var(--il-shadow-btn);
+  overflow: hidden;
+}
+
+.il-seg button {
+  border: 0;
+  border-right: 1.5px solid var(--il-ink);
+  background: transparent;
+  padding: 0.36rem 0.85rem;
+  color: var(--il-ink);
+  font: 700 0.86rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease;
+}
+
+.il-seg button:last-child {
+  border-right: 0;
+}
+
+.il-seg button:hover:not([aria-pressed="true"]) {
+  background: #f6ebd1;
+}
+
+.il-seg button[aria-pressed="true"],
+.il-seg button.is-on {
+  background: var(--il-yellow);
+  font-weight: 800;
+}
+
+/* ---------- 5. 双层观察窗与工作台卡片 ---------- */
+.il-card {
+  background: var(--il-card);
+  border: var(--il-bw-card) solid var(--il-ink);
+  border-radius: var(--il-r-card);
+  box-shadow: var(--il-shadow-card);
+  padding: 0.78rem 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  min-width: 0;
+}
+
+.il-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.il-card-head h2,
+.il-card-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.il-meta {
+  font-size: 0.83rem;
+  color: var(--il-ink-2);
+  font-weight: 600;
+}
+
+.il-viewport {
+  position: relative;
+  border: var(--il-bw-viewport) solid var(--il-ink);
+  border-radius: var(--il-r-viewport);
+  background: var(--il-field);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.il-viewport-top,
+.il-viewport-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.56rem 0.82rem;
+  z-index: 2;
+}
+
+.il-viewport-foot {
+  border-top: 1px solid var(--il-line);
+  background: rgba(248, 242, 230, 0.82);
+  font-size: 0.84rem;
+  color: var(--il-ink-2);
+}
+
+.il-window-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.62rem;
+  border-radius: var(--il-r-pill);
+  border: 1.4px solid var(--il-ink);
+  background: rgba(255, 250, 240, 0.92);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--il-ink);
+}
+
+/* ---------- 6. 滑杆与播放时间轴 ---------- */
+.il-timeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  padding: 0.25rem 0.1rem;
+}
+
+.il-range-group {
+  flex: 1;
+  min-width: 210px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 0.2rem 0.8rem;
+  align-items: center;
+}
+
+.il-range-group label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--il-ink);
+}
+
+.il-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.il-range::-webkit-slider-runnable-track {
+  height: 7px;
+  border: 1.5px solid var(--il-ink);
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--il-ochre) var(--il-pct, 0%), var(--il-cream) var(--il-pct, 0%));
+}
+
+.il-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 21px;
+  height: 21px;
+  margin-top: -8.5px;
+  border-radius: 50%;
+  background: var(--il-yellow);
+  border: 1.8px solid var(--il-ink);
+  box-shadow: 2px 2px 0 var(--il-ink);
+  transition: transform 0.12s ease;
+}
+
+.il-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.il-range::-moz-range-track {
+  height: 7px;
+  border: 1.5px solid var(--il-ink);
+  border-radius: 99px;
+  background: var(--il-cream);
+}
+
+.il-range::-moz-range-thumb {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--il-yellow);
+  border: 1.8px solid var(--il-ink);
+  box-shadow: 2px 2px 0 var(--il-ink);
+}
+
+.il-range-ends {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--il-ink-2);
+}
+
+.il-val {
+  font-family: var(--il-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--il-cream);
+  border: 1.5px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  padding: 0.12rem 0.56rem;
+  color: var(--il-ink);
+}
+
+/* ---------- 7. 过程节点流 (Process Stages) ---------- */
+.il-stages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.il-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0.22rem 0.85rem;
+  border: 1.6px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  color: var(--il-ink);
+  font: 700 0.88rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.il-stage.is-done {
+  background: var(--il-ochre-l);
+}
+
+.il-stage.is-on,
+.il-stage[aria-pressed="true"] {
+  background: var(--il-yellow);
+  box-shadow: var(--il-shadow-btn);
+  font-weight: 800;
+}
+
+.il-stage-arrow {
+  width: 1.05rem;
+  height: 0;
+  border-top: 2px solid var(--il-ink);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.il-stage-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -5px;
+  border: 5px solid transparent;
+  border-left: 7px solid var(--il-ink);
+  border-right: 0;
+}
+
+/* ---------- 8. 观察记录槽与能量条 ---------- */
+.il-record {
+  background: #f8f2e5;
+  border: 1.4px solid var(--il-line);
+  border-radius: 0.7rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.il-record.is-filled {
+  border-color: var(--il-ink);
+  background: var(--il-card);
+}
+
+.il-record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 0.72rem;
+  background: #f5edda;
+  border-bottom: 1px solid var(--il-line);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.il-record-head span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--il-ink-2);
+}
+
+.il-record.is-filled .il-record-head span {
+  color: var(--il-ok);
+}
+
+.il-record-empty {
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  color: var(--il-ink-3);
+  font-size: 0.86rem;
+  background:
+    linear-gradient(#c6b9a1, #c6b9a1) center calc(50% - 14px) / 16px 1.5px no-repeat,
+    linear-gradient(#c6b9a1, #c6b9a1) center calc(50% - 14px) / 1.5px 16px no-repeat;
+  padding-top: 28px;
+}
+
+.il-energy-dock {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--il-cream);
+  border: 1.6px solid var(--il-ink);
+  border-radius: var(--il-r-ctrl);
+  box-shadow: var(--il-shadow-btn);
+}
+
+.il-ebars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  width: 13.5rem;
+}
+
+.il-ebar {
+  min-height: 1.65rem;
+  border-radius: 6px;
+  border: 1.4px solid var(--il-ink);
+  background: var(--il-card);
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--il-ink-2);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.il-ebar.is-lit {
+  background: var(--il-yellow);
+  color: var(--il-ink);
+}
+
+/* ---------- 9. 课堂底栏提问条 ---------- */
+.il-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  padding: 0.78rem 1.2rem;
+  background: #f6efde;
+  border-top: 2px solid var(--il-ink);
+  position: relative;
+}
+
+.il-footer-bar.il-hatched::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  height: 5px;
+  background: var(--il-hatch);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.il-question {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.62rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.il-q-badge {
+  border-radius: var(--il-r-pill);
+  background: var(--il-ink);
+  color: var(--il-cream);
+  padding: 0.18rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.il-question p {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ---------- 10. 证据判读题与反馈卡 ---------- */
+.il-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.il-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.58rem 0.85rem;
+  border: 1.8px solid var(--il-ink);
+  border-radius: 0.85rem;
+  background: var(--il-card);
+  box-shadow: var(--il-shadow-btn);
+  font: 650 0.94rem/1.4 var(--il-sans);
+  color: var(--il-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.il-option b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--il-ink);
+  background: var(--il-cream);
+  font: 700 0.82rem/1 var(--il-mono);
+  flex-shrink: 0;
+}
+
+.il-option:hover {
+  background: #f9efda;
+}
+
+.il-option.is-selected {
+  background: var(--il-cream);
+}
+
+.il-option.is-correct {
+  background: var(--il-ok-bg);
+  border-color: var(--il-ok);
+}
+
+.il-option.is-wrong {
+  background: var(--il-warn-bg);
+  border-color: var(--il-warn);
+}
+
+.il-feedback {
+  border: 1.6px solid var(--il-ink);
+  border-left: 6px solid var(--il-yellow);
+  border-radius: 0.7rem;
+  background: var(--il-cream);
+  padding: 0.65rem 0.88rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.il-feedback.is-ok {
+  border-left-color: var(--il-ok);
+  background: var(--il-ok-bg);
+}
+
+.il-feedback.is-warn {
+  border-left-color: var(--il-warn);
+  background: var(--il-warn-bg);
+}
+
+/* ---------- 11. 教材溯源标签、引文与表格 ---------- */
+.il-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.56rem;
+  border-radius: var(--il-r-pill);
+  border: 1.4px solid var(--il-ink);
+  background: var(--il-cream);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--il-ink);
+}
+
+.il-tag.is-verified { background: var(--il-ok-bg); }
+.il-tag.is-model { background: var(--il-model-bg); }
+.il-tag.is-note { background: var(--il-info-bg); }
+.il-tag.is-pending { background: #f8e3c4; }
+
+.il-quote {
+  border: 1.6px solid var(--il-ink);
+  border-radius: 0.85rem;
+  padding: 0.68rem 0.85rem;
+  background: var(--il-paper-2);
+}
+
+.il-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1.5px solid var(--il-ink);
+}
+
+.il-table th,
+.il-table td {
+  border-right: 1.2px solid var(--il-ink);
+  border-bottom: 1.2px solid var(--il-ink);
+  padding: 0.48rem 0.62rem;
+  text-align: left;
+  background: var(--il-card);
+}
+
+.il-table th:last-child,
+.il-table td:last-child { border-right: 0; }
+.il-table tr:last-child td { border-bottom: 0; }
+
+.il-table th {
+  background: var(--il-cream);
+  font-weight: 800;
+}
+
+/* ---------- 12. 官网与宣传展台卡片（胶带标本卡） ---------- */
+.il-portal-card {
+  position: relative;
+  background: var(--il-card-portal);
+  border: 1.8px solid var(--il-ink-portal);
+  border-radius: 18px;
+  box-shadow: var(--il-shadow-paper);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--il-spring), box-shadow 0.3s ease;
+}
+
+.il-portal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--il-shadow-lift);
+}
+
+.il-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  margin-left: -48px;
+  z-index: 3;
+  background: rgba(243, 227, 192, 0.88);
+  box-shadow: 0 1px 2px rgba(80, 55, 20, 0.16);
+}
+
+.il-tape.is-sage { background: rgba(195, 212, 188, 0.88); }
+.il-tape.is-purple { background: rgba(222, 204, 224, 0.88); }
+.il-tape.is-terracotta { background: rgba(236, 208, 192, 0.88); }
+.il-tape.is-steel { background: rgba(220, 229, 239, 0.92); }
+
+.il-portal-media {
+  margin: 14px 14px 0;
+  border-radius: 12px;
+  border: 1.6px solid rgba(36, 27, 20, 0.7);
+  background: var(--il-field);
+  overflow: hidden;
+}
+
+.il-portal-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.il-portal-body h3 {
+  margin: 0;
+  font-family: var(--il-serif);
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--il-ink-portal);
+}
+
+.il-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+}
+
+.il-chip-list li {
+  font-size: 0.78rem;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--il-paper-portal);
+  border: 1px solid var(--il-line-soft);
+  color: var(--il-ink-2);
+  font-weight: 600;
+}
+
+/* ---------- 13. 侧边抽屉与轻提示 ---------- */
+.il-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 30, 22, 0.32);
+  z-index: 80;
+}
+
+.il-drawer {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(27rem, calc(100vw - 2rem));
+  background: var(--il-card);
+  border: 2px solid var(--il-ink);
+  border-radius: var(--il-r-card);
+  box-shadow: 6px 6px 0 var(--il-shadow-blue);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.il-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1.5px solid var(--il-line);
+  background: var(--il-paper-2);
+}
+
+.il-drawer-body {
+  padding: 1rem;
+  overflow: auto;
+  flex: 1;
+}
+
+.il-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2.2rem;
+  transform: translate(-50%, 12px);
+  background: var(--il-cream);
+  color: var(--il-ink);
+  border: 2px solid var(--il-ink);
+  box-shadow: 4px 4px 0 var(--il-ink);
+  border-radius: var(--il-r-pill);
+  padding: 0.5rem 1.15rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.il-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 14. 窄屏响应 (≤700px) 与减少动效 ---------- */
+@media (max-width: 700px) {
+  .il-topbar {
+    padding: 0.55rem 0.7rem;
+    gap: 0.45rem;
+  }
+  .il-step:not([aria-current="step"]):not(.is-current) span {
+    display: none;
+  }
+  .il-btn,
+  .il-option {
+    min-height: 44px;
+  }
+  .il-card {
+    box-shadow: 3px 4px 0 var(--il-shadow-blue);
+    border-radius: 0.9rem;
+  }
+  .il-drawer {
+    top: auto;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: auto;
+    max-height: 75dvh;
+  }
+}
+
+body.il-reduced *,
+body.il-reduced *::before,
+body.il-reduced *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .il-root *,
+  .il-root *::before,
+  .il-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
+  <style>
+    body { margin: 0; min-height: 100dvh; }
+    .doc-shell { max-width: 1240px; margin: 0 auto; padding: 26px 28px 80px; display: flex; flex-direction: column; gap: 42px; }
+    .doc-header {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px;
+      padding: 14px 24px; border-bottom: 2px solid var(--il-ink);
+      background: rgba(246, 239, 226, 0.94); backdrop-filter: blur(8px);
+    }
+    .doc-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+    .doc-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px; align-items: center; padding-top: 10px; }
+    .doc-hero h1 { margin: 12px 0 16px; font-family: var(--il-serif); font-size: clamp(38px, 4.8vw, 62px); line-height: 1.12; letter-spacing: 0.03em; }
+    .doc-hero p { margin: 0 0 22px; color: var(--il-ink-2); font-size: 1.02rem; line-height: 1.65; }
+    .doc-section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 86px; }
+    .doc-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1.5px solid var(--il-line); padding-bottom: 10px; }
+    .doc-sec-head h2 { margin: 0; font-family: var(--il-serif); font-size: 1.65rem; display: flex; align-items: center; gap: 12px; }
+    .doc-sec-no { font-family: var(--il-mono); font-size: 0.9rem; color: var(--il-ochre); border-top: 2px solid var(--il-ochre); padding-top: 2px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+    .swatch {
+      border: 1.6px solid var(--il-ink); border-radius: 12px; background: var(--il-card);
+      overflow: hidden; cursor: pointer; text-align: left; padding: 0; box-shadow: 2px 2px 0 var(--il-ink);
+      transition: transform 0.12s ease;
+    }
+    .swatch:active { transform: translate(2px, 2px); box-shadow: none; }
+    .swatch-color { height: 54px; border-bottom: 1.4px solid var(--il-ink); }
+    .swatch-info { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .swatch-info b { font-size: 0.84rem; color: var(--il-ink); }
+    .swatch-info code { font-family: var(--il-mono); font-size: 0.72rem; color: var(--il-ink-2); }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .demo-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .demo-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .mini-lab-shell {
+      border: 2px solid var(--il-ink); border-radius: 1.15rem; overflow: hidden;
+      background-color: var(--il-paper); background-image: var(--il-paper-grain);
+      box-shadow: var(--il-shadow-card);
+    }
+    .mini-lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; padding: 14px; }
+    .mini-svg-wrap { flex: 1; display: grid; place-items: center; padding: 12px; min-height: 230px; }
+    .code-box {
+      margin: 0; padding: 12px 14px; border-radius: 10px; border: 1.4px solid var(--il-line);
+      background: #231e16; color: #f7f2e7; font-family: var(--il-mono); font-size: 0.78rem;
+      overflow-x: auto; line-height: 1.55;
+    }
+    @media (max-width: 900px) {
+      .doc-hero, .demo-grid-2, .demo-grid-3, .mini-lab-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .doc-shell { padding: 16px 14px 64px; gap: 28px; }
+      .doc-header { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body class="il-root il-portal-bg">
+  <!-- 顶部导航 -->
+  <header class="doc-header">
+    <a class="il-brand" href="#top" data-il-flask>
+      <span>Ink Lab UI · 纸墨教具组件库</span>
+    </a>
+    <span class="il-status-pill">v1.0 · 零依赖</span>
+    <nav class="doc-nav" aria-label="组件分区导航">
+      <a class="il-btn il-btn-sm" href="#tokens">色光代币</a>
+      <a class="il-btn il-btn-sm" href="#controls">控件与步骤</a>
+      <a class="il-btn il-btn-sm" href="#workbench">真机拼装</a>
+      <a class="il-btn il-btn-sm" href="#quiz">判读与溯源</a>
+      <a class="il-btn il-btn-sm" href="#portal">官网胶带卡</a>
+      <button class="il-btn il-btn-sm" type="button" data-il-reduced-toggle aria-pressed="false">减少动效</button>
+      <button class="il-btn il-btn-sm il-btn-primary" type="button" id="openDrawerBtn">用法与抽屉</button>
+    </nav>
+  </header>
+
+  <main id="top" class="doc-shell">
+    <!-- 首屏总览 -->
+    <section class="doc-hero">
+      <div>
+        <span class="il-eyebrow">百乐的课堂教具 · UNIFIED DESIGN SYSTEM</span>
+        <h1>
+          一套统一全站的<br />
+          <span class="il-highlight-title">纸墨教具 UI 组件库</span>
+        </h1>
+        <p>
+          提炼自《质壁分离》《物质运输》《细胞呼吸》《细胞的衰老与死亡》与官网 <code>lab.brin666.site</code>。
+          一套代码同时覆盖<strong>课堂交互工作台</strong>、<strong>官网展台胶带卡</strong>与<strong>宣传片机读代币</strong>，告别每课重复复制 CSS。
+        </p>
+        <div class="demo-row">
+          <a class="il-btn il-btn-ink" href="#workbench">体验迷你真机拼装 ↓</a>
+          <button class="il-btn il-btn-ghost" type="button" id="copyImportBtn">复制一键引入代码</button>
+        </div>
+      </div>
+
+      <!-- 右侧：组件库速览卡 -->
+      <article class="il-portal-card">
+        <div class="il-tape is-sage" aria-hidden="true"></div>
+        <div class="il-portal-media" style="padding: 16px;">
+          <div class="il-steps" style="justify-content: flex-start; margin-bottom: 12px;">
+            <span class="il-step is-past"><b>1</b><span>代币</span></span>
+            <span class="il-step is-current"><b>2</b><span>组件</span></span>
+            <span class="il-step"><b>3</b><span>入库</span></span>
+          </div>
+          <pre class="code-box">&lt;link rel="stylesheet" href="./ink-lab-ui/tokens.css"&gt;
+&lt;link rel="stylesheet" href="./ink-lab-ui/ink-lab-ui.css"&gt;
+&lt;script src="./ink-lab-ui/ink-lab-ui.js"&gt;&lt;/script&gt;
+&lt;script&gt;InkLabUI.init();&lt;/script&gt;</pre>
+        </div>
+        <div class="il-portal-body">
+          <span class="il-meta">4 个核心文件 · 零构建依赖 · 兼容离线 HTML</span>
+          <h3>网页 / 3D 教具 / 宣传片同源</h3>
+          <ul class="il-chip-list">
+            <li>tokens.json</li>
+            <li>tokens.css</li>
+            <li>ink-lab-ui.css</li>
+            <li>ink-lab-ui.js</li>
+            <li>≤700px 窄屏适配</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- 01 色光与纸墨代币 -->
+    <section id="tokens" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">01</span>纸墨色库与语义代币</h2>
+        <span class="il-meta">点击任意色块直接复制 CSS 变量</span>
+      </div>
+      <div class="swatch-grid" id="swatchGrid"></div>
+    </section>
+
+    <!-- 02 按钮、步骤条、分段器、过程节点 -->
+    <section id="controls" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">02</span>核心交互控件（全状态可点击）</h2>
+        <span class="il-meta">墨线 1.6–2px · 偏移实影按压归零</span>
+      </div>
+
+      <div class="il-card">
+        <div class="il-card-head">
+          <h3>步骤导航胶囊（il-steps）</h3>
+          <span class="il-meta" id="stepStatusMeta">当前：第 3 步 · 吞噬近景</span>
+        </div>
+        <div class="il-steps" data-il-interactive id="demoSteps">
+          <button class="il-step is-past" type="button"><b>1</b><span>衰老观察</span></button>
+          <button class="il-step is-past" type="button"><b>2</b><span>死亡对照</span></button>
+          <button class="il-step is-current" type="button" aria-current="step"><b>3</b><span>吞噬近景</span></button>
+          <button class="il-step" type="button"><b>4</b><span>证据判读</span></button>
+          <button class="il-step" type="button" disabled><b>5</b><span>未解锁示例</span></button>
+        </div>
+      </div>
+
+      <div class="demo-grid-2">
+        <div class="il-card">
+          <div class="il-card-head">
+            <h3>触感按钮体系（il-btn）</h3>
+            <span class="il-meta">按下时偏移阴影归零</span>
+          </div>
+          <div class="demo-row">
+            <button class="il-btn il-btn-primary" type="button" onclick="InkLabUI.showToast('主操作：进入下一阶段')">进入判读 →</button>
+            <button class="il-btn" type="button" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')==='true'?'false':'true')" aria-pressed="true">标注（开关）</button>
+            <button class="il-btn" type="button" onclick="InkLabUI.showToast('已复位视角')">复位视角</button>
+            <button class="il-btn" type="button" disabled>禁用状态</button>
+          </div>
+          <div class="demo-row" style="margin-top: 6px;">
+            <button class="il-btn il-btn-ink" type="button" onclick="InkLabUI.showToast('官网深墨主按钮')">打开教具 ↗</button>
+            <button class="il-btn il-btn-ghost" type="button" onclick="InkLabUI.showToast('官网线框次按钮')">课上怎么用</button>
+            <span class="il-status-pill il-live">自动演示中</span>
+          </div>
+        </div>
+
+        <div class="il-card">
+          <div class="il-card-head">
+            <h3>分段切换器与过程节点流</h3>
+            <span class="il-meta" id="segReadout">视角：观察剖面 · 倍速：1×</span>
+          </div>
+          <div class="demo-row">
+            <div class="il-seg" id="demoViewSeg">
+              <button type="button" aria-pressed="true" class="is-on">观察剖面</button>
+              <button type="button" aria-pressed="false">完整外观</button>
+              <button type="button" aria-pressed="false">正面</button>
+            </div>
+            <div class="il-seg" id="demoSpeedSeg">
+              <button type="button" aria-pressed="false">0.5×</button>
+              <button type="button" aria-pressed="true" class="is-on">1×</button>
+              <button type="button" aria-pressed="false">2×</button>
+            </div>
+          </div>
+          <div class="il-stages" style="margin-top: 6px;" id="demoStages">
+            <button class="il-stage is-done" type="button">供体膜芽</button>
+            <span class="il-stage-arrow" aria-hidden="true"></span>
+            <button class="il-stage is-done" type="button">伪足包围</button>
+            <span class="il-stage-arrow" aria-hidden="true"></span>
+            <button class="il-stage is-on" type="button" aria-pressed="true">杯口收窄</button>
+            <span class="il-stage-arrow" aria-hidden="true"></span>
+            <button class="il-stage" type="button">杯口封闭</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 迷你真机教具工作台拼装演示 -->
+    <section id="workbench" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">03</span>迷你真机教具拼装示例（直接动手拖滑杆）</h2>
+        <span class="il-meta">验证顶栏 + 双层观察窗 + 滑杆 + 能量条 + 记录槽 + 底栏协同</span>
+      </div>
+
+      <div class="mini-lab-shell">
+        <!-- 顶栏 -->
+        <div class="il-topbar il-hatched">
+          <h3 class="il-topbar-title">细胞衰老与供氧观察（组件拼装示例）</h3>
+          <div class="il-steps" data-il-interactive>
+            <button class="il-step is-current" type="button" aria-current="step"><b>1</b><span>实时观察</span></button>
+            <button class="il-step" type="button"><b>2</b><span>并排对照</span></button>
+            <button class="il-step" type="button"><b>3</b><span>证据判读</span></button>
+          </div>
+          <div class="il-tools">
+            <button class="il-btn il-btn-sm" type="button" id="toggleLabelBtn" aria-pressed="true">标注</button>
+            <button class="il-btn il-btn-sm" type="button" id="miniResetBtn">重置</button>
+          </div>
+        </div>
+
+        <!-- 主工作区 -->
+        <div class="mini-lab-grid">
+          <div class="il-card">
+            <div class="il-card-head">
+              <h3>双层观察窗（il-card + il-viewport）</h3>
+              <span class="il-meta">同一细胞 · 1× 倍率</span>
+            </div>
+            <div class="il-viewport">
+              <div class="il-viewport-top">
+                <span class="il-window-tag" id="miniStageTag">年轻初态 · 0%</span>
+                <span class="il-meta">拖动下方滑杆观察胞体缩小与核增大</span>
+              </div>
+              <div class="mini-svg-wrap">
+                <svg id="miniCellSvg" viewBox="0 0 420 210" style="width: 100%; max-width: 420px; height: auto;">
+                  <!-- 地面接触投影 -->
+                  <ellipse cx="210" cy="182" rx="120" ry="12" fill="rgba(91,75,99,0.16)" />
+                  <!-- 细胞膜与胞质 -->
+                  <ellipse id="svgCellBody" cx="210" cy="106" rx="126" ry="68" fill="#f2e2bf" stroke="#392e2c" stroke-width="3.2" />
+                  <ellipse id="svgCellRim" cx="210" cy="106" rx="116" ry="59" fill="none" stroke="#d5ab74" stroke-width="5" />
+                  <!-- 内质网 -->
+                  <path id="svgER" d="M135 92 C142 64, 185 52, 232 62" fill="none" stroke="#668e82" stroke-width="8" stroke-linecap="round" />
+                  <!-- 线粒体 -->
+                  <ellipse cx="290" cy="118" rx="22" ry="11" transform="rotate(-18 290 118)" fill="#d78e73" stroke="#392e2c" stroke-width="2" />
+                  <!-- 细胞核（衰老时增大！） -->
+                  <circle id="svgNucleus" cx="204" cy="108" r="27" fill="#a975aa" stroke="#392e2c" stroke-width="2.6" />
+                  <circle id="svgNucleolus" cx="204" cy="108" r="8" fill="#ac538c" />
+                  <!-- 色素颗粒（衰老时浮现！） -->
+                  <g id="svgPigment" opacity="0">
+                    <circle cx="152" cy="130" r="4" fill="#8a5a33" />
+                    <circle cx="164" cy="138" r="3.2" fill="#8a5a33" />
+                    <circle cx="144" cy="142" r="3.5" fill="#8a5a33" />
+                    <circle cx="246" cy="134" r="3.6" fill="#8a5a33" />
+                  </g>
+                  <!-- 标注文字 -->
+                  <g id="svgLabels" font-size="13" font-weight="700" fill="#231e16">
+                    <line x1="184" y1="90" x2="105" y2="48" stroke="#46392f" stroke-width="1.3" />
+                    <text x="64" y="52">细胞核</text>
+                    <line x1="300" y1="68" x2="342" y2="44" stroke="#46392f" stroke-width="1.3" />
+                    <text x="346" y="48">细胞膜</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="il-viewport-foot">
+                <div class="il-energy-dock">
+                  <strong style="font-size: 0.8rem;">代谢活性</strong>
+                  <div class="il-ebars" id="miniEnergyBars">
+                    <span class="il-ebar is-lit">高</span>
+                    <span class="il-ebar is-lit">中</span>
+                    <span class="il-ebar is-lit">强</span>
+                  </div>
+                </div>
+                <span class="il-meta" id="miniRatioNote">胞体 100% · 细胞核 100%</span>
+              </div>
+            </div>
+
+            <!-- 时间轴滑杆 -->
+            <div class="il-timeline">
+              <div class="il-range-group">
+                <label for="miniSlider">衰老进度</label>
+                <input class="il-range" id="miniSlider" type="range" min="0" max="100" value="0" data-il-output="#miniSliderVal" data-il-suffix="%" />
+                <span class="il-val" id="miniSliderVal">0%</span>
+                <div class="il-range-ends"><span>年轻端</span><span>衰老端</span></div>
+              </div>
+              <button class="il-btn il-btn-sm" type="button" id="miniPlayBtn">▶ 播放</button>
+            </div>
+          </div>
+
+          <!-- 右侧：观察记录槽 -->
+          <div class="il-card" style="justify-content: space-between;">
+            <div class="il-card-head">
+              <h3>观察记录</h3>
+              <span class="il-meta" id="recCount">0 / 2</span>
+            </div>
+            <div style="display: grid; gap: 10px; flex: 1;">
+              <div class="il-record" id="recSlot1">
+                <div class="il-record-head">年轻初态 <span id="recState1">未记录</span></div>
+                <div class="il-record-empty" id="recBody1">锁定后保存初态</div>
+              </div>
+              <div class="il-record" id="recSlot2">
+                <div class="il-record-head">衰老末态 <span id="recState2">未记录</span></div>
+                <div class="il-record-empty" id="recBody2">拖至 80% 以上保存</div>
+              </div>
+            </div>
+            <button class="il-btn il-btn-primary" type="button" id="lockRecBtn" style="width: 100%;">锁定并存当前状态</button>
+          </div>
+        </div>
+
+        <!-- 底栏提问条 -->
+        <div class="il-footer-bar il-hatched">
+          <div class="il-question">
+            <span class="il-q-badge">问题</span>
+            <p>衰老时，整个细胞体积和细胞核体积会一起变大吗？</p>
+            <button class="il-btn il-btn-sm" type="button" id="toggleAnsBtn">查看解析</button>
+          </div>
+          <button class="il-btn il-btn-primary" type="button" onclick="InkLabUI.showToast('已进入下一环节')">进入死亡对照 →</button>
+          <div class="il-feedback" id="miniAnswerBox" hidden style="flex-basis: 100%; margin-top: 4px;">
+            <strong>解析：</strong>不会一起变大。细胞衰老时，细胞水分减少、<strong>细胞整体体积变小</strong>，但<strong>细胞核体积反而增大</strong>，核膜内折、染色质收缩。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 证据判读题 + 教材溯源 + 表格 -->
+    <section id="quiz" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">04</span>证据判读、教材溯源与对比表</h2>
+        <span class="il-meta">直接点选选项测试对错反馈</span>
+      </div>
+
+      <div class="demo-grid-2">
+        <div class="il-card">
+          <div class="il-card-head">
+            <h3>证据判读题（il-options + il-feedback）</h3>
+            <span class="il-tag is-verified">依据教材整理</span>
+          </div>
+          <p style="margin: 0; font-weight: 700;">在巨噬细胞清除凋亡小体时，哪一帧可以确认吞噬体已完全与外界断开？</p>
+          <div class="il-options" id="demoQuiz">
+            <button class="il-option" type="button" data-ok="false"><b>A</b> 伪足刚开始贴近凋亡小体膜面时</button>
+            <button class="il-option" type="button" data-ok="true"><b>B</b> 吞噬杯杯口纵剖完全闭合、膜颈断开后</button>
+            <button class="il-option" type="button" data-ok="false"><b>C</b> 只要凋亡小体靠近细胞膜就会自动进入</button>
+          </div>
+          <div class="il-feedback" id="quizFeedback" hidden></div>
+        </div>
+
+        <div class="il-card">
+          <div class="il-card-head">
+            <h3>教材溯源卡与定性对比表</h3>
+            <div class="demo-row" style="gap: 6px;">
+              <span class="il-tag is-verified">教材定位</span>
+              <span class="il-tag is-model">定性模型</span>
+              <span class="il-tag is-note">课标 2.1.3</span>
+            </div>
+          </div>
+          <div class="il-quote">
+            <div style="font-size: 0.78rem; color: var(--il-ink-2); font-weight: 700; margin-bottom: 4px;">人教版必修1 · 第6章第3节 · P123</div>
+            <p style="margin: 0; font-weight: 600; font-size: 0.92rem; line-height: 1.55;">
+              衰老细胞的细胞水分减少、细胞萎缩、体积变小，而细胞核的体积增大、核膜内折、染色质收缩、染色加深。
+            </p>
+          </div>
+          <table class="il-table">
+            <thead>
+              <tr><th>比较项目</th><th>细胞凋亡</th><th>细胞坏死</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>基因调控</strong></td><td>基因决定的程序性死亡</td><td>不利因素引起的被动死亡</td></tr>
+              <tr><td><strong>膜完整性</strong></td><td>形成完整凋亡小体，不引发炎症</td><td>细胞膜破裂，内容物外溢</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 官网与宣传展台卡片 -->
+    <section id="portal" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">05</span>官网展台与宣传视频同源卡片（胶带标本卡）</h2>
+        <span class="il-meta">与 lab.brin666.site 及新版纸墨宣传片共用同一套卡片语法</span>
+      </div>
+
+      <div class="demo-grid-3">
+        <article class="il-portal-card">
+          <div class="il-tape is-purple" aria-hidden="true"></div>
+          <div class="il-portal-media" style="padding: 18px; min-height: 120px; display: grid; place-items: center;">
+            <span class="il-highlight-title" style="font-size: 1.5rem;">01 · 质壁分离</span>
+          </div>
+          <div class="il-portal-body">
+            <span class="il-meta">生物 · 植物细胞</span>
+            <h3>质壁分离与复原</h3>
+            <ul class="il-chip-list"><li>显微视野</li><li>滴加蔗糖</li><li>三图对照</li></ul>
+            <button class="il-btn il-btn-ink" type="button" style="background: #5a2758; align-self: flex-start;" onclick="InkLabUI.showToast('卡片主题：质壁分离紫')">打开教具 ↗</button>
+          </div>
+        </article>
+
+        <article class="il-portal-card">
+          <div class="il-tape is-terracotta" aria-hidden="true"></div>
+          <div class="il-portal-media" style="padding: 18px; min-height: 120px; display: grid; place-items: center;">
+            <span class="il-highlight-title" style="font-size: 1.5rem;">04 · 细胞呼吸</span>
+          </div>
+          <div class="il-portal-body">
+            <span class="il-meta">生物 · 能量代谢</span>
+            <h3>细胞呼吸的原理和应用</h3>
+            <ul class="il-chip-list"><li>氧气调节</li><li>能量条联动</li><li>线粒体嵴</li></ul>
+            <button class="il-btn il-btn-ink" type="button" style="align-self: flex-start;" onclick="InkLabUI.showToast('卡片主题：细胞呼吸陶红')">打开教具 ↗</button>
+          </div>
+        </article>
+
+        <article class="il-portal-card">
+          <div class="il-tape is-sage" aria-hidden="true"></div>
+          <div class="il-portal-media" style="padding: 18px; min-height: 120px; display: grid; place-items: center;">
+            <span class="il-highlight-title il-hl-sage" style="font-size: 1.5rem;">05 · 细胞衰老</span>
+          </div>
+          <div class="il-portal-body">
+            <span class="il-meta">生物 · 生命历程</span>
+            <h3>细胞的衰老与死亡</h3>
+            <ul class="il-chip-list"><li>衰老观察</li><li>同倍率对照</li><li>吞噬杯纵剖</li></ul>
+            <button class="il-btn il-btn-ink" type="button" style="background: #33472f; align-self: flex-start;" onclick="InkLabUI.showToast('卡片主题：衰老青绿')">打开教具 ↗</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 侧边说明抽屉 -->
+  <div class="il-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="il-drawer" id="guideDrawer" role="dialog" aria-modal="true" aria-label="组件库接入指南" hidden>
+    <div class="il-drawer-head">
+      <strong style="font-size: 1.05rem;">接入指南与工作流约定</strong>
+      <button class="il-btn il-btn-sm" type="button" id="closeDrawerBtn">关闭</button>
+    </div>
+    <div class="il-drawer-body" style="display: flex; flex-direction: column; gap: 14px; font-size: 0.9rem; line-height: 1.6;">
+      <p style="margin: 0;"><strong>1. 新建教具直接引入：</strong>把 <code>tokens.css</code>、<code>ink-lab-ui.css</code>、<code>ink-lab-ui.js</code> 放进项目即可，无需 npm 构建，支持直接双击离线 HTML 打开。</p>
+      <p style="margin: 0;"><strong>2. 宣传视频与封面复用：</strong>Python/Node 渲染脚本直接读取 <code>tokens.json</code>，自动与官网、教具保持 100% 同一套纸色、墨线与和纸胶带配色。</p>
+      <p style="margin: 0;"><strong>3. 窄屏 ≤700px 约束：</strong>所有核心按钮自动保证 ≥44px 点击热区，非当前步骤自动收起文字只留圆编号，避免手机端横向溢出。</p>
+      <div class="il-feedback is-ok">
+        本组件库已按 MIT 协议开源（<code>brin666/ink-lab-ui-skill</code>），可直接引入 <code>assets/</code> 或配合根目录 <code>SKILL.md</code> 交给 AI 编程助手复用。
+      </div>
+    </div>
+  </aside>
+
+  <script>
+/* ==========================================================================
+ * Ink Lab UI · 纸墨课堂教具组件库 · Interactive Helpers v1.0
+ * 零依赖，兼容普通 <script> 引入与 ES Module 导入
+ * ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const FLASK_SVG =
+    '<svg class="il-brand-mark" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<path d="M24 12h16M27 12v15L17 47a5 5 0 0 0 4.5 7h21a5 5 0 0 0 4.5-7L37 27V12" ' +
+    'fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>' +
+    '<path class="il-liquid" d="M21 41h22l3 7a3 3 0 0 1-2.6 4H20.6A3 3 0 0 1 18 48z"></path>' +
+    "</svg>";
+
+  function syncRange(input) {
+    const min = parseFloat(input.min || "0");
+    const max = parseFloat(input.max || "100");
+    const val = parseFloat(input.value || "0");
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    input.style.setProperty("--il-pct", pct.toFixed(1) + "%");
+    const outSel = input.getAttribute("data-il-output");
+    if (outSel) {
+      const out = document.querySelector(outSel);
+      if (out) {
+        const suffix = input.getAttribute("data-il-suffix") || "%";
+        out.textContent = Math.round(val) + suffix;
+      }
+    }
+  }
+
+  function showToast(message, durationMs) {
+    let el = document.getElementById("ilToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "ilToast";
+      el.className = "il-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add("is-show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("is-show"), durationMs || 2000);
+  }
+
+  function init(root) {
+    const scope = root || document;
+
+    // 1. 烧瓶品牌标占位符自动注入
+    scope.querySelectorAll("[data-il-flask]").forEach((host) => {
+      if (!host.querySelector("svg")) host.insertAdjacentHTML("afterbegin", FLASK_SVG);
+    });
+
+    // 2. 滑杆进度填充同步
+    scope.querySelectorAll("input.il-range").forEach((input) => {
+      syncRange(input);
+      input.addEventListener("input", () => syncRange(input));
+    });
+
+    // 3. 分段切换器 (Segmented Control)
+    scope.querySelectorAll(".il-seg").forEach((seg) => {
+      seg.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn || !seg.contains(btn)) return;
+        seg.querySelectorAll("button").forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("is-on", active);
+        });
+        seg.dispatchEvent(new CustomEvent("il:change", { detail: { value: btn.dataset.value || btn.textContent.trim() }, bubbles: true }));
+      });
+    });
+
+    // 4. 步骤胶囊切换 (Step Bar)
+    scope.querySelectorAll(".il-steps[data-il-interactive]").forEach((bar) => {
+      bar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".il-step");
+        if (!btn || btn.disabled) return;
+        const buttons = Array.from(bar.querySelectorAll(".il-step"));
+        const idx = buttons.indexOf(btn);
+        buttons.forEach((b, i) => {
+          b.removeAttribute("aria-current");
+          b.classList.remove("is-current", "is-past");
+          if (i < idx) b.classList.add("is-past");
+          if (i === idx) {
+            b.setAttribute("aria-current", "step");
+            b.classList.add("is-current");
+          }
+        });
+        bar.dispatchEvent(new CustomEvent("il:step", { detail: { index: idx, label: btn.textContent.trim() }, bubbles: true }));
+      });
+    });
+
+    // 5. 减少动效开关
+    scope.querySelectorAll("[data-il-reduced-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = !document.body.classList.contains("il-reduced");
+        document.body.classList.toggle("il-reduced", next);
+        btn.setAttribute("aria-pressed", String(next));
+        showToast(next ? "已开启减少动效" : "已恢复默认动效");
+      });
+    });
+  }
+
+  global.InkLabUI = {
+    version: "1.0.0",
+    FLASK_SVG,
+    init,
+    syncRange,
+    showToast,
+  };
+})(window);
+
+</script>
+  <script>
+    InkLabUI.init();
+
+    // 1. 渲染代币色卡
+    const SWATCHES = [
+      ["工作台纸底", "--il-paper", "#f7f2e7"],
+      ["官网暖纸底", "--il-paper-portal", "#f6efe2"],
+      ["卡片表面", "--il-card", "#fffaf0"],
+      ["观察窗底", "--il-field", "#f3eddf"],
+      ["奶油辅助块", "--il-cream", "#fff4d6"],
+      ["主墨线", "--il-ink", "#231e16"],
+      ["次级墨色", "--il-ink-2", "#5b4d3f"],
+      ["操作黄胶囊", "--il-yellow", "#f4b829"],
+      ["暖赭强调", "--il-ochre", "#c98a1b"],
+      ["高亮笔触", "--il-ochre-l", "#f3e3c0"],
+      ["植物/衰老绿", "--il-sage", "#486344"],
+      ["和纸青绿", "--il-sage-l", "#c3d4bc"],
+      ["细胞核紫", "--il-purple", "#8e3f8c"],
+      ["线粒体陶红", "--il-terracotta", "#ba6b62"],
+    ];
+    const grid = document.getElementById("swatchGrid");
+    SWATCHES.forEach(([name, cssVar, hex]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "swatch";
+      btn.innerHTML = `<div class="swatch-color" style="background:${hex}"></div><div class="swatch-info"><b>${name}</b><code>var(${cssVar})</code><code>${hex}</code></div>`;
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(`var(${cssVar})`).catch(() => {});
+        InkLabUI.showToast(`已复制 var(${cssVar}) (${hex})`);
+      });
+      grid.appendChild(btn);
+    });
+
+    // 2. 步骤与分段器状态联动
+    document.getElementById("demoSteps").addEventListener("il:step", (e) => {
+      document.getElementById("stepStatusMeta").textContent = `当前：第 ${e.detail.index + 1} 步 · ${e.detail.label.replace(/^\d+/, "")}`;
+    });
+    let curView = "观察剖面", curSpd = "1×";
+    const syncSegText = () => { document.getElementById("segReadout").textContent = `视角：${curView} · 倍速：${curSpd}`; };
+    document.getElementById("demoViewSeg").addEventListener("il:change", (e) => { curView = e.detail.value; syncSegText(); });
+    document.getElementById("demoSpeedSeg").addEventListener("il:change", (e) => { curSpd = e.detail.value; syncSegText(); });
+
+    // 过程节点流点击切换
+    const stageBar = document.getElementById("demoStages");
+    stageBar.addEventListener("click", (e) => {
+      const b = e.target.closest(".il-stage");
+      if (!b) return;
+      const all = Array.from(stageBar.querySelectorAll(".il-stage"));
+      const idx = all.indexOf(b);
+      all.forEach((s, i) => {
+        s.classList.toggle("is-done", i < idx);
+        s.classList.toggle("is-on", i === idx);
+        s.setAttribute("aria-pressed", String(i === idx));
+      });
+    });
+
+    // 3. 迷你真机教具滑杆联动
+    const slider = document.getElementById("miniSlider");
+    const cellBody = document.getElementById("svgCellBody");
+    const cellRim = document.getElementById("svgCellRim");
+    const nucleus = document.getElementById("svgNucleus");
+    const nucleolus = document.getElementById("svgNucleolus");
+    const pigment = document.getElementById("svgPigment");
+    const stageTag = document.getElementById("miniStageTag");
+    const ratioNote = document.getElementById("miniRatioNote");
+    const ebars = Array.from(document.querySelectorAll("#miniEnergyBars .il-ebar"));
+
+    function updateMiniCell(pct) {
+      const u = pct / 100;
+      const bodyScale = 1 - 0.24 * u;
+      const nucR = 27 + 14 * u;
+      cellBody.setAttribute("rx", (126 * bodyScale).toFixed(1));
+      cellBody.setAttribute("ry", (68 * bodyScale).toFixed(1));
+      cellRim.setAttribute("rx", (116 * bodyScale).toFixed(1));
+      cellRim.setAttribute("ry", (59 * bodyScale).toFixed(1));
+      nucleus.setAttribute("r", nucR.toFixed(1));
+      nucleolus.setAttribute("r", (8 + 3 * u).toFixed(1));
+      pigment.setAttribute("opacity", Math.max(0, (u - 0.25) / 0.75).toFixed(2));
+      stageTag.textContent = pct < 25 ? `年轻初态 · ${pct}%` : (pct < 75 ? `衰老进程中 · ${pct}%` : `衰老末态 · ${pct}%`);
+      ratioNote.textContent = `胞体 ${Math.round(bodyScale * 100)}% · 细胞核 ${Math.round((nucR / 27) * 100)}%`;
+      const litCount = pct < 35 ? 3 : (pct < 70 ? 2 : 1);
+      ebars.forEach((b, i) => b.classList.toggle("is-lit", i < litCount));
+    }
+    slider.addEventListener("input", () => updateMiniCell(Number(slider.value)));
+
+    // 自动播放
+    let playTimer = null;
+    const playBtn = document.getElementById("miniPlayBtn");
+    playBtn.addEventListener("click", () => {
+      if (playTimer) {
+        clearInterval(playTimer); playTimer = null; playBtn.textContent = "▶ 播放"; return;
+      }
+      playBtn.textContent = "❚❚ 暂停";
+      if (Number(slider.value) >= 100) slider.value = 0;
+      playTimer = setInterval(() => {
+        const next = Math.min(100, Number(slider.value) + 2);
+        slider.value = next;
+        InkLabUI.syncRange(slider);
+        updateMiniCell(next);
+        if (next >= 100) { clearInterval(playTimer); playTimer = null; playBtn.textContent = "▶ 重播"; }
+      }, 60);
+    });
+
+    // 标注开关、记录槽锁定、重置与答案切换
+    document.getElementById("toggleLabelBtn").addEventListener("click", (e) => {
+      const next = e.currentTarget.getAttribute("aria-pressed") !== "true";
+      e.currentTarget.setAttribute("aria-pressed", String(next));
+      document.getElementById("svgLabels").style.display = next ? "" : "none";
+    });
+    let saved1 = false, saved2 = false;
+    function syncRecCount() { document.getElementById("recCount").textContent = `${(saved1?1:0)+(saved2?1:0)} / 2`; }
+    document.getElementById("lockRecBtn").addEventListener("click", () => {
+      const v = Number(slider.value);
+      if (v <= 30) {
+        saved1 = true;
+        document.getElementById("recSlot1").classList.add("is-filled");
+        document.getElementById("recState1").textContent = "已保存";
+        document.getElementById("recBody1").className = "";
+        document.getElementById("recBody1").style.cssText = "padding:14px;font-size:.84rem;color:var(--il-ink);font-weight:700;";
+        document.getElementById("recBody1").textContent = `初态快照（进度 ${v}%）：胞体饱满，核比例正常`;
+        InkLabUI.showToast("已保存「年轻初态」观察记录");
+      } else if (v >= 70) {
+        saved2 = true;
+        document.getElementById("recSlot2").classList.add("is-filled");
+        document.getElementById("recState2").textContent = "已保存";
+        document.getElementById("recBody2").className = "";
+        document.getElementById("recBody2").style.cssText = "padding:14px;font-size:.84rem;color:var(--il-ink);font-weight:700;";
+        document.getElementById("recBody2").textContent = `末态快照（进度 ${v}%）：胞体缩小，细胞核明显增大`;
+        InkLabUI.showToast("已保存「衰老末态」观察记录");
+      } else {
+        InkLabUI.showToast("请先拖到 ≤30% 存初态，或 ≥70% 存末态");
+      }
+      syncRecCount();
+    });
+    document.getElementById("miniResetBtn").addEventListener("click", () => {
+      if (playTimer) { clearInterval(playTimer); playTimer = null; playBtn.textContent = "▶ 播放"; }
+      slider.value = 0; InkLabUI.syncRange(slider); updateMiniCell(0);
+      saved1 = saved2 = false; syncRecCount();
+      ["1","2"].forEach((k) => {
+        document.getElementById("recSlot"+k).classList.remove("is-filled");
+        document.getElementById("recState"+k).textContent = "未记录";
+        const b = document.getElementById("recBody"+k);
+        b.className = "il-record-empty"; b.removeAttribute("style");
+        b.textContent = k === "1" ? "锁定后保存初态" : "拖至 80% 以上保存";
+      });
+      InkLabUI.showToast("已重置观察台");
+    });
+    document.getElementById("toggleAnsBtn").addEventListener("click", () => {
+      const box = document.getElementById("miniAnswerBox");
+      box.hidden = !box.hidden;
+    });
+
+    // 4. 证据判读交互
+    const quiz = document.getElementById("demoQuiz");
+    const qFb = document.getElementById("quizFeedback");
+    quiz.addEventListener("click", (e) => {
+      const opt = e.target.closest(".il-option");
+      if (!opt) return;
+      quiz.querySelectorAll(".il-option").forEach((o) => o.classList.remove("is-correct", "is-wrong", "is-selected"));
+      const ok = opt.dataset.ok === "true";
+      opt.classList.add(ok ? "is-correct" : "is-wrong");
+      qFb.hidden = false;
+      qFb.className = "il-feedback " + (ok ? "is-ok" : "is-warn");
+      qFb.innerHTML = ok
+        ? "<strong>判断正确：</strong>在纵剖视图中，只有当吞噬杯杯口闭合、膜颈彻底断开，凋亡小体才真正进入胞内吞噬体。"
+        : "<strong>再看看证据帧：</strong>此时膜口仍与细胞外相通，回到「杯口封闭」步骤再观察一次膜颈变化。";
+    });
+
+    // 5. 抽屉与复制代码
+    const drawer = document.getElementById("guideDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const setDrawer = (open) => { drawer.hidden = !open; backdrop.hidden = !open; };
+    document.getElementById("openDrawerBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", () => setDrawer(false));
+    document.getElementById("copyImportBtn").addEventListener("click", () => {
+      const snippet = '<style>
+/* ==========================================================================
+ * Ink Lab UI · 纸墨课堂教具组件库 · Design Tokens v1.0
+ * 统一来源：物质运输、质壁分离、B12 细胞衰老与官网 lab.brin666.site
+ * ========================================================================== */
+
+:root {
+  /* 纸面层级 (Paper Surfaces) */
+  --il-paper: #f7f2e7;          /* 课堂工作台主纸底 */
+  --il-paper-portal: #f6efe2;   /* 官网与宣传展台暖纸底 */
+  --il-paper-2: #fbf8f1;        /* 轻纸次级表面 */
+  --il-card: #fffaf0;           /* 工作台卡片表面 */
+  --il-card-portal: #fffdf7;    /* 展台/标本卡片表面 */
+  --il-field: #f3eddf;          /* 3D / SVG 观察窗清屏底色 */
+  --il-cream: #fff4d6;          /* 暖奶油辅助块与胶囊底 */
+
+  /* 墨线与字色 (Ink Hierarchy) */
+  --il-ink: #231e16;            /* 工作台主墨线与正文 */
+  --il-ink-portal: #2f251c;     /* 官网与展台深墨 */
+  --il-ink-art: #241b14;        /* 插图外轮廓 */
+  --il-ink-2: #5b4d3f;          /* 次要说明文字 */
+  --il-ink-3: #8a7764;          /* 眉标/辅助标注 */
+  --il-line: #cdbfa4;           /* 工作台分隔线 */
+  --il-line-portal: #ddd0b9;    /* 官网细框线 */
+  --il-line-soft: #e9dfcc;      /* 浅分割线 */
+
+  /* 语义与学科点缀色 (Semantic & Organelle Accents) */
+  --il-yellow: #f4b829;         /* 主操作与当前步骤胶囊 */
+  --il-yellow-hover: #ffc647;   /* 主操作悬停 */
+  --il-yellow-dark: #d39a12;    /* 强调深黄 */
+  --il-ochre: #c98a1b;          /* 官网烧瓶与暖赭强调 */
+  --il-ochre-l: #f3e3c0;        /* 标题高亮笔触与完成态底 */
+  --il-sage: #486344;           /* 植物/衰老青绿 */
+  --il-sage-l: #c3d4bc;         /* 和纸青绿胶带 */
+  --il-purple: #8e3f8c;         /* 细胞核/质壁分离紫 */
+  --il-purple-l: #decce0;       /* 和纸淡紫胶带 */
+  --il-terracotta: #ba6b62;     /* 线粒体/细胞呼吸陶红 */
+  --il-terracotta-l: #ecd0c0;   /* 和纸陶红胶带 */
+  --il-water: #dce7ea;          /* 溶液/清水浅蓝 */
+  --il-steel: #dce5ef;          /* 物理器械蓝灰 */
+  --il-night: #18222a;          /* 基因表达深墨蓝 */
+
+  /* 状态色 (Feedback States) */
+  --il-ok: #2f6b45;
+  --il-ok-bg: #e7f0d8;
+  --il-warn: #8a3b2a;
+  --il-warn-bg: #f8dcd4;
+  --il-info-bg: #e4eef0;
+  --il-model-bg: #efe0f0;
+  --il-focus: #385d83;
+
+  /* 阴影与排线纹理 (Shadows & Hatching) */
+  --il-shadow-blue: rgba(75, 90, 143, 0.38);
+  --il-shadow-card: 5px 5px 0 var(--il-shadow-blue);
+  --il-shadow-btn: 2px 2px 0 var(--il-ink);
+  --il-shadow-btn-lg: 3px 3px 0 var(--il-ink);
+  --il-shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 1px 2px rgba(60, 40, 20, 0.08), 0 10px 24px -12px rgba(60, 40, 20, 0.28);
+  --il-shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 2px 4px rgba(60, 40, 20, 0.08), 0 26px 40px -18px rgba(60, 40, 20, 0.38);
+  --il-hatch: repeating-linear-gradient(-45deg, rgba(35, 30, 22, 0.34) 0 1px, transparent 1px 5px);
+
+  /* 圆角与描边 (Radii & Strokes) */
+  --il-r-card: 1.1rem;
+  --il-r-viewport: 0.85rem;
+  --il-r-ctrl: 0.75rem;
+  --il-r-pill: 999px;
+  --il-bw-card: 2px;
+  --il-bw-viewport: 1.8px;
+  --il-bw-ctrl: 1.6px;
+
+  /* 字体与动效曲线 (Typography & Motion) */
+  --il-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --il-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --il-mono: "Source Code Pro", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --il-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --il-soft: cubic-bezier(0.22, 0.85, 0.25, 1);
+
+  /* 低对比纸纹 SVG Data URI（不影响投影辨识度） */
+  --il-paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .068 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+}
+
+html[lang="en"] {
+  --il-serif: Georgia, "Times New Roman", serif;
+  --il-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+</style>\n<style>
+/* ==========================================================================
+ * Ink Lab UI · 纸墨课堂教具组件库 · Core Components v1.0
+ * 零外部依赖，涵盖：课堂工作台组件 + 官网展台/宣传卡组件 + 窄屏响应式 + 减少动效
+ * ========================================================================== */
+
+.il-root,
+.il-root *,
+.il-root *::before,
+.il-root *::after {
+  box-sizing: border-box;
+}
+
+.il-root [hidden] {
+  display: none !important;
+}
+
+/* ---------- 1. 纸面画布基础 ---------- */
+.il-paper-bg {
+  color: var(--il-ink);
+  font-family: var(--il-sans);
+  background-color: var(--il-paper);
+  background-image: var(--il-paper-grain);
+  -webkit-font-smoothing: antialiased;
+}
+
+.il-portal-bg {
+  color: var(--il-ink-portal);
+  font-family: var(--il-sans);
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(255, 236, 196, 0.72), transparent 60%),
+    radial-gradient(860px 480px at -8% 30%, rgba(255, 246, 228, 0.88), transparent 60%),
+    var(--il-paper-grain),
+    var(--il-paper-portal);
+  -webkit-font-smoothing: antialiased;
+}
+
+.il-root :is(button, a, input, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--il-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- 2. 品牌烧瓶标与标题高亮笔触 ---------- */
+.il-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--il-ink);
+  font-family: var(--il-serif);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.il-brand-mark {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  color: var(--il-ink);
+}
+
+.il-brand-mark .il-liquid {
+  fill: var(--il-ochre);
+  transform-origin: 32px 48px;
+  animation: il-slosh 4.8s ease-in-out infinite;
+}
+
+@keyframes il-slosh {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg) translateY(0.5px); }
+}
+
+.il-highlight-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--il-serif);
+  font-weight: 900;
+  color: var(--il-ink-portal);
+  z-index: 1;
+}
+
+.il-highlight-title::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 1%;
+  bottom: 0.06em;
+  height: 0.24em;
+  background: var(--il-ochre-l);
+  border-radius: 4px;
+  transform: skew(-8deg);
+  z-index: -1;
+}
+
+.il-highlight-title.il-hl-sage::after {
+  background: var(--il-sage-l);
+}
+
+.il-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--il-ink-2);
+}
+
+.il-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--il-ochre);
+  box-shadow: 0 0 0 4px rgba(201, 138, 27, 0.18);
+}
+
+/* ---------- 3. 课堂顶栏与分步胶囊导航 ---------- */
+.il-topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding: 0.68rem 1.2rem 0.58rem;
+  background: rgba(247, 242, 231, 0.86);
+  border-bottom: 2px solid var(--il-ink);
+  position: relative;
+}
+
+.il-topbar.il-hatched::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 5px;
+  background: var(--il-hatch);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.il-topbar-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.il-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.58rem;
+  border-radius: var(--il-r-pill);
+  border: 1.5px solid var(--il-ink);
+  background: var(--il-cream);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--il-ink);
+}
+
+.il-status-pill.il-live::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #d94c38;
+  animation: il-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes il-pulse {
+  50% { opacity: 0.25; }
+}
+
+.il-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.il-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.72rem 0.28rem 0.36rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--il-r-pill);
+  background: transparent;
+  color: var(--il-ink-2);
+  font: 600 0.9rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.il-step b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  font: 700 0.8rem/1 var(--il-mono);
+  flex-shrink: 0;
+}
+
+.il-step:hover:not([aria-current="step"]):not(:disabled) {
+  background: #efe6d3;
+  color: var(--il-ink);
+}
+
+.il-step.is-past {
+  color: var(--il-ink);
+}
+
+.il-step.is-past b {
+  background: var(--il-ink);
+  color: var(--il-cream);
+  border-color: var(--il-ink);
+}
+
+.il-step[aria-current="step"],
+.il-step.is-current {
+  background: var(--il-yellow);
+  border-color: var(--il-ink);
+  box-shadow: var(--il-shadow-btn);
+  color: var(--il-ink);
+  font-weight: 800;
+}
+
+.il-step[aria-current="step"] b,
+.il-step.is-current b {
+  background: var(--il-cream);
+  color: var(--il-ink);
+  border-color: var(--il-ink);
+}
+
+.il-step:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.il-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ---------- 4. 触感按钮、胶囊、分段器 ---------- */
+.il-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 2.3rem;
+  padding: 0.38rem 0.92rem;
+  border: var(--il-bw-ctrl) solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  color: var(--il-ink);
+  box-shadow: var(--il-shadow-btn);
+  font: 700 0.9rem/1.25 var(--il-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.16s ease;
+}
+
+.il-btn:hover:not(:disabled) {
+  background: #f9edcf;
+}
+
+.il-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.il-btn[aria-pressed="true"],
+.il-btn.is-active {
+  background: var(--il-ink);
+  color: var(--il-cream);
+}
+
+.il-btn[aria-pressed="true"]:hover:not(:disabled),
+.il-btn.is-active:hover:not(:disabled) {
+  background: #3d3428;
+}
+
+.il-btn:disabled {
+  color: #817665;
+  background: #ece5d8;
+  border-color: #aa9e88;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.il-btn-primary {
+  background: var(--il-yellow);
+  border-width: 2px;
+  box-shadow: var(--il-shadow-btn-lg);
+  min-height: 2.65rem;
+  padding: 0.48rem 1.2rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.il-btn-primary:hover:not(:disabled) {
+  background: var(--il-yellow-hover);
+}
+
+.il-btn-primary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.il-btn-ink {
+  background: var(--il-ink-portal);
+  color: var(--il-card-portal);
+  border: 2px solid var(--il-ink);
+  border-radius: 12px;
+  padding: 0.62rem 1.25rem;
+  box-shadow: 0 5px 0 -2px #120d08, 0 12px 20px -10px rgba(30, 20, 10, 0.55);
+  transition: transform 0.22s var(--il-spring), box-shadow 0.2s ease, background 0.16s ease;
+}
+
+.il-btn-ink:hover:not(:disabled) {
+  background: #3d3126;
+  transform: translateY(-2px);
+}
+
+.il-btn-ink:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 -1px #120d08;
+}
+
+.il-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px solid var(--il-ink-portal);
+  border-radius: 12px;
+}
+
+.il-btn-ghost:hover:not(:disabled) {
+  background: rgba(47, 37, 28, 0.06);
+}
+
+.il-btn-sm {
+  min-height: 1.9rem;
+  padding: 0.22rem 0.68rem;
+  font-size: 0.82rem;
+}
+
+/* 分段切换控件 (Segmented Control) */
+.il-seg {
+  display: inline-flex;
+  border: 1.8px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  box-shadow: var(--il-shadow-btn);
+  overflow: hidden;
+}
+
+.il-seg button {
+  border: 0;
+  border-right: 1.5px solid var(--il-ink);
+  background: transparent;
+  padding: 0.36rem 0.85rem;
+  color: var(--il-ink);
+  font: 700 0.86rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease;
+}
+
+.il-seg button:last-child {
+  border-right: 0;
+}
+
+.il-seg button:hover:not([aria-pressed="true"]) {
+  background: #f6ebd1;
+}
+
+.il-seg button[aria-pressed="true"],
+.il-seg button.is-on {
+  background: var(--il-yellow);
+  font-weight: 800;
+}
+
+/* ---------- 5. 双层观察窗与工作台卡片 ---------- */
+.il-card {
+  background: var(--il-card);
+  border: var(--il-bw-card) solid var(--il-ink);
+  border-radius: var(--il-r-card);
+  box-shadow: var(--il-shadow-card);
+  padding: 0.78rem 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  min-width: 0;
+}
+
+.il-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.il-card-head h2,
+.il-card-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.il-meta {
+  font-size: 0.83rem;
+  color: var(--il-ink-2);
+  font-weight: 600;
+}
+
+.il-viewport {
+  position: relative;
+  border: var(--il-bw-viewport) solid var(--il-ink);
+  border-radius: var(--il-r-viewport);
+  background: var(--il-field);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.il-viewport-top,
+.il-viewport-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.56rem 0.82rem;
+  z-index: 2;
+}
+
+.il-viewport-foot {
+  border-top: 1px solid var(--il-line);
+  background: rgba(248, 242, 230, 0.82);
+  font-size: 0.84rem;
+  color: var(--il-ink-2);
+}
+
+.il-window-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.62rem;
+  border-radius: var(--il-r-pill);
+  border: 1.4px solid var(--il-ink);
+  background: rgba(255, 250, 240, 0.92);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--il-ink);
+}
+
+/* ---------- 6. 滑杆与播放时间轴 ---------- */
+.il-timeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  padding: 0.25rem 0.1rem;
+}
+
+.il-range-group {
+  flex: 1;
+  min-width: 210px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 0.2rem 0.8rem;
+  align-items: center;
+}
+
+.il-range-group label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--il-ink);
+}
+
+.il-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.il-range::-webkit-slider-runnable-track {
+  height: 7px;
+  border: 1.5px solid var(--il-ink);
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--il-ochre) var(--il-pct, 0%), var(--il-cream) var(--il-pct, 0%));
+}
+
+.il-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 21px;
+  height: 21px;
+  margin-top: -8.5px;
+  border-radius: 50%;
+  background: var(--il-yellow);
+  border: 1.8px solid var(--il-ink);
+  box-shadow: 2px 2px 0 var(--il-ink);
+  transition: transform 0.12s ease;
+}
+
+.il-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.il-range::-moz-range-track {
+  height: 7px;
+  border: 1.5px solid var(--il-ink);
+  border-radius: 99px;
+  background: var(--il-cream);
+}
+
+.il-range::-moz-range-thumb {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--il-yellow);
+  border: 1.8px solid var(--il-ink);
+  box-shadow: 2px 2px 0 var(--il-ink);
+}
+
+.il-range-ends {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--il-ink-2);
+}
+
+.il-val {
+  font-family: var(--il-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--il-cream);
+  border: 1.5px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  padding: 0.12rem 0.56rem;
+  color: var(--il-ink);
+}
+
+/* ---------- 7. 过程节点流 (Process Stages) ---------- */
+.il-stages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.il-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0.22rem 0.85rem;
+  border: 1.6px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  color: var(--il-ink);
+  font: 700 0.88rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.il-stage.is-done {
+  background: var(--il-ochre-l);
+}
+
+.il-stage.is-on,
+.il-stage[aria-pressed="true"] {
+  background: var(--il-yellow);
+  box-shadow: var(--il-shadow-btn);
+  font-weight: 800;
+}
+
+.il-stage-arrow {
+  width: 1.05rem;
+  height: 0;
+  border-top: 2px solid var(--il-ink);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.il-stage-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -5px;
+  border: 5px solid transparent;
+  border-left: 7px solid var(--il-ink);
+  border-right: 0;
+}
+
+/* ---------- 8. 观察记录槽与能量条 ---------- */
+.il-record {
+  background: #f8f2e5;
+  border: 1.4px solid var(--il-line);
+  border-radius: 0.7rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.il-record.is-filled {
+  border-color: var(--il-ink);
+  background: var(--il-card);
+}
+
+.il-record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 0.72rem;
+  background: #f5edda;
+  border-bottom: 1px solid var(--il-line);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.il-record-head span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--il-ink-2);
+}
+
+.il-record.is-filled .il-record-head span {
+  color: var(--il-ok);
+}
+
+.il-record-empty {
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  color: var(--il-ink-3);
+  font-size: 0.86rem;
+  background:
+    linear-gradient(#c6b9a1, #c6b9a1) center calc(50% - 14px) / 16px 1.5px no-repeat,
+    linear-gradient(#c6b9a1, #c6b9a1) center calc(50% - 14px) / 1.5px 16px no-repeat;
+  padding-top: 28px;
+}
+
+.il-energy-dock {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--il-cream);
+  border: 1.6px solid var(--il-ink);
+  border-radius: var(--il-r-ctrl);
+  box-shadow: var(--il-shadow-btn);
+}
+
+.il-ebars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  width: 13.5rem;
+}
+
+.il-ebar {
+  min-height: 1.65rem;
+  border-radius: 6px;
+  border: 1.4px solid var(--il-ink);
+  background: var(--il-card);
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--il-ink-2);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.il-ebar.is-lit {
+  background: var(--il-yellow);
+  color: var(--il-ink);
+}
+
+/* ---------- 9. 课堂底栏提问条 ---------- */
+.il-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  padding: 0.78rem 1.2rem;
+  background: #f6efde;
+  border-top: 2px solid var(--il-ink);
+  position: relative;
+}
+
+.il-footer-bar.il-hatched::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  height: 5px;
+  background: var(--il-hatch);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.il-question {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.62rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.il-q-badge {
+  border-radius: var(--il-r-pill);
+  background: var(--il-ink);
+  color: var(--il-cream);
+  padding: 0.18rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.il-question p {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ---------- 10. 证据判读题与反馈卡 ---------- */
+.il-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.il-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.58rem 0.85rem;
+  border: 1.8px solid var(--il-ink);
+  border-radius: 0.85rem;
+  background: var(--il-card);
+  box-shadow: var(--il-shadow-btn);
+  font: 650 0.94rem/1.4 var(--il-sans);
+  color: var(--il-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.il-option b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--il-ink);
+  background: var(--il-cream);
+  font: 700 0.82rem/1 var(--il-mono);
+  flex-shrink: 0;
+}
+
+.il-option:hover {
+  background: #f9efda;
+}
+
+.il-option.is-selected {
+  background: var(--il-cream);
+}
+
+.il-option.is-correct {
+  background: var(--il-ok-bg);
+  border-color: var(--il-ok);
+}
+
+.il-option.is-wrong {
+  background: var(--il-warn-bg);
+  border-color: var(--il-warn);
+}
+
+.il-feedback {
+  border: 1.6px solid var(--il-ink);
+  border-left: 6px solid var(--il-yellow);
+  border-radius: 0.7rem;
+  background: var(--il-cream);
+  padding: 0.65rem 0.88rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.il-feedback.is-ok {
+  border-left-color: var(--il-ok);
+  background: var(--il-ok-bg);
+}
+
+.il-feedback.is-warn {
+  border-left-color: var(--il-warn);
+  background: var(--il-warn-bg);
+}
+
+/* ---------- 11. 教材溯源标签、引文与表格 ---------- */
+.il-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.56rem;
+  border-radius: var(--il-r-pill);
+  border: 1.4px solid var(--il-ink);
+  background: var(--il-cream);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--il-ink);
+}
+
+.il-tag.is-verified { background: var(--il-ok-bg); }
+.il-tag.is-model { background: var(--il-model-bg); }
+.il-tag.is-note { background: var(--il-info-bg); }
+.il-tag.is-pending { background: #f8e3c4; }
+
+.il-quote {
+  border: 1.6px solid var(--il-ink);
+  border-radius: 0.85rem;
+  padding: 0.68rem 0.85rem;
+  background: var(--il-paper-2);
+}
+
+.il-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1.5px solid var(--il-ink);
+}
+
+.il-table th,
+.il-table td {
+  border-right: 1.2px solid var(--il-ink);
+  border-bottom: 1.2px solid var(--il-ink);
+  padding: 0.48rem 0.62rem;
+  text-align: left;
+  background: var(--il-card);
+}
+
+.il-table th:last-child,
+.il-table td:last-child { border-right: 0; }
+.il-table tr:last-child td { border-bottom: 0; }
+
+.il-table th {
+  background: var(--il-cream);
+  font-weight: 800;
+}
+
+/* ---------- 12. 官网与宣传展台卡片（胶带标本卡） ---------- */
+.il-portal-card {
+  position: relative;
+  background: var(--il-card-portal);
+  border: 1.8px solid var(--il-ink-portal);
+  border-radius: 18px;
+  box-shadow: var(--il-shadow-paper);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--il-spring), box-shadow 0.3s ease;
+}
+
+.il-portal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--il-shadow-lift);
+}
+
+.il-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  margin-left: -48px;
+  z-index: 3;
+  background: rgba(243, 227, 192, 0.88);
+  box-shadow: 0 1px 2px rgba(80, 55, 20, 0.16);
+}
+
+.il-tape.is-sage { background: rgba(195, 212, 188, 0.88); }
+.il-tape.is-purple { background: rgba(222, 204, 224, 0.88); }
+.il-tape.is-terracotta { background: rgba(236, 208, 192, 0.88); }
+.il-tape.is-steel { background: rgba(220, 229, 239, 0.92); }
+
+.il-portal-media {
+  margin: 14px 14px 0;
+  border-radius: 12px;
+  border: 1.6px solid rgba(36, 27, 20, 0.7);
+  background: var(--il-field);
+  overflow: hidden;
+}
+
+.il-portal-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.il-portal-body h3 {
+  margin: 0;
+  font-family: var(--il-serif);
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--il-ink-portal);
+}
+
+.il-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+}
+
+.il-chip-list li {
+  font-size: 0.78rem;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--il-paper-portal);
+  border: 1px solid var(--il-line-soft);
+  color: var(--il-ink-2);
+  font-weight: 600;
+}
+
+/* ---------- 13. 侧边抽屉与轻提示 ---------- */
+.il-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 30, 22, 0.32);
+  z-index: 80;
+}
+
+.il-drawer {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(27rem, calc(100vw - 2rem));
+  background: var(--il-card);
+  border: 2px solid var(--il-ink);
+  border-radius: var(--il-r-card);
+  box-shadow: 6px 6px 0 var(--il-shadow-blue);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.il-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1.5px solid var(--il-line);
+  background: var(--il-paper-2);
+}
+
+.il-drawer-body {
+  padding: 1rem;
+  overflow: auto;
+  flex: 1;
+}
+
+.il-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2.2rem;
+  transform: translate(-50%, 12px);
+  background: var(--il-cream);
+  color: var(--il-ink);
+  border: 2px solid var(--il-ink);
+  box-shadow: 4px 4px 0 var(--il-ink);
+  border-radius: var(--il-r-pill);
+  padding: 0.5rem 1.15rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.il-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 14. 窄屏响应 (≤700px) 与减少动效 ---------- */
+@media (max-width: 700px) {
+  .il-topbar {
+    padding: 0.55rem 0.7rem;
+    gap: 0.45rem;
+  }
+  .il-step:not([aria-current="step"]):not(.is-current) span {
+    display: none;
+  }
+  .il-btn,
+  .il-option {
+    min-height: 44px;
+  }
+  .il-card {
+    box-shadow: 3px 4px 0 var(--il-shadow-blue);
+    border-radius: 0.9rem;
+  }
+  .il-drawer {
+    top: auto;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: auto;
+    max-height: 75dvh;
+  }
+}
+
+body.il-reduced *,
+body.il-reduced *::before,
+body.il-reduced *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .il-root *,
+  .il-root *::before,
+  .il-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>\n<script src="./ink-lab-ui/ink-lab-ui.js"><\/script>\n<script>InkLabUI.init();<\/script>';
+      navigator.clipboard?.writeText(snippet).catch(() => {});
+      InkLabUI.showToast("已复制 4 行一键引入代码");
+    });
+  </script>
+</body>
+</html>

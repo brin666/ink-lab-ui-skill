@@ -1,0 +1,1068 @@
+/* ==========================================================================
+ * Ink Lab UI · 纸墨课堂教具组件库 · Core Components v1.0
+ * 零外部依赖，涵盖：课堂工作台组件 + 官网展台/宣传卡组件 + 窄屏响应式 + 减少动效
+ * ========================================================================== */
+
+.il-root,
+.il-root *,
+.il-root *::before,
+.il-root *::after {
+  box-sizing: border-box;
+}
+
+.il-root [hidden] {
+  display: none !important;
+}
+
+/* ---------- 1. 纸面画布基础 ---------- */
+.il-paper-bg {
+  color: var(--il-ink);
+  font-family: var(--il-sans);
+  background-color: var(--il-paper);
+  background-image: var(--il-paper-grain);
+  -webkit-font-smoothing: antialiased;
+}
+
+.il-portal-bg {
+  color: var(--il-ink-portal);
+  font-family: var(--il-sans);
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(255, 236, 196, 0.72), transparent 60%),
+    radial-gradient(860px 480px at -8% 30%, rgba(255, 246, 228, 0.88), transparent 60%),
+    var(--il-paper-grain),
+    var(--il-paper-portal);
+  -webkit-font-smoothing: antialiased;
+}
+
+.il-root :is(button, a, input, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--il-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- 2. 品牌烧瓶标与标题高亮笔触 ---------- */
+.il-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--il-ink);
+  font-family: var(--il-serif);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.il-brand-mark {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  color: var(--il-ink);
+}
+
+.il-brand-mark .il-liquid {
+  fill: var(--il-ochre);
+  transform-origin: 32px 48px;
+  animation: il-slosh 4.8s ease-in-out infinite;
+}
+
+@keyframes il-slosh {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg) translateY(0.5px); }
+}
+
+.il-highlight-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--il-serif);
+  font-weight: 900;
+  color: var(--il-ink-portal);
+  z-index: 1;
+}
+
+.il-highlight-title::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 1%;
+  bottom: 0.06em;
+  height: 0.24em;
+  background: var(--il-ochre-l);
+  border-radius: 4px;
+  transform: skew(-8deg);
+  z-index: -1;
+}
+
+.il-highlight-title.il-hl-sage::after {
+  background: var(--il-sage-l);
+}
+
+.il-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--il-ink-2);
+}
+
+.il-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--il-ochre);
+  box-shadow: 0 0 0 4px rgba(201, 138, 27, 0.18);
+}
+
+/* ---------- 3. 课堂顶栏与分步胶囊导航 ---------- */
+.il-topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding: 0.68rem 1.2rem 0.58rem;
+  background: rgba(247, 242, 231, 0.86);
+  border-bottom: 2px solid var(--il-ink);
+  position: relative;
+}
+
+.il-topbar.il-hatched::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 5px;
+  background: var(--il-hatch);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.il-topbar-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.il-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.58rem;
+  border-radius: var(--il-r-pill);
+  border: 1.5px solid var(--il-ink);
+  background: var(--il-cream);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--il-ink);
+}
+
+.il-status-pill.il-live::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #d94c38;
+  animation: il-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes il-pulse {
+  50% { opacity: 0.25; }
+}
+
+.il-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.il-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.72rem 0.28rem 0.36rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--il-r-pill);
+  background: transparent;
+  color: var(--il-ink-2);
+  font: 600 0.9rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.il-step b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  font: 700 0.8rem/1 var(--il-mono);
+  flex-shrink: 0;
+}
+
+.il-step:hover:not([aria-current="step"]):not(:disabled) {
+  background: #efe6d3;
+  color: var(--il-ink);
+}
+
+.il-step.is-past {
+  color: var(--il-ink);
+}
+
+.il-step.is-past b {
+  background: var(--il-ink);
+  color: var(--il-cream);
+  border-color: var(--il-ink);
+}
+
+.il-step[aria-current="step"],
+.il-step.is-current {
+  background: var(--il-yellow);
+  border-color: var(--il-ink);
+  box-shadow: var(--il-shadow-btn);
+  color: var(--il-ink);
+  font-weight: 800;
+}
+
+.il-step[aria-current="step"] b,
+.il-step.is-current b {
+  background: var(--il-cream);
+  color: var(--il-ink);
+  border-color: var(--il-ink);
+}
+
+.il-step:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.il-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ---------- 4. 触感按钮、胶囊、分段器 ---------- */
+.il-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 2.3rem;
+  padding: 0.38rem 0.92rem;
+  border: var(--il-bw-ctrl) solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  color: var(--il-ink);
+  box-shadow: var(--il-shadow-btn);
+  font: 700 0.9rem/1.25 var(--il-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.16s ease;
+}
+
+.il-btn:hover:not(:disabled) {
+  background: #f9edcf;
+}
+
+.il-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.il-btn[aria-pressed="true"],
+.il-btn.is-active {
+  background: var(--il-ink);
+  color: var(--il-cream);
+}
+
+.il-btn[aria-pressed="true"]:hover:not(:disabled),
+.il-btn.is-active:hover:not(:disabled) {
+  background: #3d3428;
+}
+
+.il-btn:disabled {
+  color: #817665;
+  background: #ece5d8;
+  border-color: #aa9e88;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.il-btn-primary {
+  background: var(--il-yellow);
+  border-width: 2px;
+  box-shadow: var(--il-shadow-btn-lg);
+  min-height: 2.65rem;
+  padding: 0.48rem 1.2rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.il-btn-primary:hover:not(:disabled) {
+  background: var(--il-yellow-hover);
+}
+
+.il-btn-primary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.il-btn-ink {
+  background: var(--il-ink-portal);
+  color: var(--il-card-portal);
+  border: 2px solid var(--il-ink);
+  border-radius: 12px;
+  padding: 0.62rem 1.25rem;
+  box-shadow: 0 5px 0 -2px #120d08, 0 12px 20px -10px rgba(30, 20, 10, 0.55);
+  transition: transform 0.22s var(--il-spring), box-shadow 0.2s ease, background 0.16s ease;
+}
+
+.il-btn-ink:hover:not(:disabled) {
+  background: #3d3126;
+  transform: translateY(-2px);
+}
+
+.il-btn-ink:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 -1px #120d08;
+}
+
+.il-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px solid var(--il-ink-portal);
+  border-radius: 12px;
+}
+
+.il-btn-ghost:hover:not(:disabled) {
+  background: rgba(47, 37, 28, 0.06);
+}
+
+.il-btn-sm {
+  min-height: 1.9rem;
+  padding: 0.22rem 0.68rem;
+  font-size: 0.82rem;
+}
+
+/* 分段切换控件 (Segmented Control) */
+.il-seg {
+  display: inline-flex;
+  border: 1.8px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  box-shadow: var(--il-shadow-btn);
+  overflow: hidden;
+}
+
+.il-seg button {
+  border: 0;
+  border-right: 1.5px solid var(--il-ink);
+  background: transparent;
+  padding: 0.36rem 0.85rem;
+  color: var(--il-ink);
+  font: 700 0.86rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease;
+}
+
+.il-seg button:last-child {
+  border-right: 0;
+}
+
+.il-seg button:hover:not([aria-pressed="true"]) {
+  background: #f6ebd1;
+}
+
+.il-seg button[aria-pressed="true"],
+.il-seg button.is-on {
+  background: var(--il-yellow);
+  font-weight: 800;
+}
+
+/* ---------- 5. 双层观察窗与工作台卡片 ---------- */
+.il-card {
+  background: var(--il-card);
+  border: var(--il-bw-card) solid var(--il-ink);
+  border-radius: var(--il-r-card);
+  box-shadow: var(--il-shadow-card);
+  padding: 0.78rem 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  min-width: 0;
+}
+
+.il-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.il-card-head h2,
+.il-card-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.il-meta {
+  font-size: 0.83rem;
+  color: var(--il-ink-2);
+  font-weight: 600;
+}
+
+.il-viewport {
+  position: relative;
+  border: var(--il-bw-viewport) solid var(--il-ink);
+  border-radius: var(--il-r-viewport);
+  background: var(--il-field);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.il-viewport-top,
+.il-viewport-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.56rem 0.82rem;
+  z-index: 2;
+}
+
+.il-viewport-foot {
+  border-top: 1px solid var(--il-line);
+  background: rgba(248, 242, 230, 0.82);
+  font-size: 0.84rem;
+  color: var(--il-ink-2);
+}
+
+.il-window-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.62rem;
+  border-radius: var(--il-r-pill);
+  border: 1.4px solid var(--il-ink);
+  background: rgba(255, 250, 240, 0.92);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--il-ink);
+}
+
+/* ---------- 6. 滑杆与播放时间轴 ---------- */
+.il-timeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  padding: 0.25rem 0.1rem;
+}
+
+.il-range-group {
+  flex: 1;
+  min-width: 210px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 0.2rem 0.8rem;
+  align-items: center;
+}
+
+.il-range-group label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--il-ink);
+}
+
+.il-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.il-range::-webkit-slider-runnable-track {
+  height: 7px;
+  border: 1.5px solid var(--il-ink);
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--il-ochre) var(--il-pct, 0%), var(--il-cream) var(--il-pct, 0%));
+}
+
+.il-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 21px;
+  height: 21px;
+  margin-top: -8.5px;
+  border-radius: 50%;
+  background: var(--il-yellow);
+  border: 1.8px solid var(--il-ink);
+  box-shadow: 2px 2px 0 var(--il-ink);
+  transition: transform 0.12s ease;
+}
+
+.il-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.il-range::-moz-range-track {
+  height: 7px;
+  border: 1.5px solid var(--il-ink);
+  border-radius: 99px;
+  background: var(--il-cream);
+}
+
+.il-range::-moz-range-thumb {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--il-yellow);
+  border: 1.8px solid var(--il-ink);
+  box-shadow: 2px 2px 0 var(--il-ink);
+}
+
+.il-range-ends {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--il-ink-2);
+}
+
+.il-val {
+  font-family: var(--il-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--il-cream);
+  border: 1.5px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  padding: 0.12rem 0.56rem;
+  color: var(--il-ink);
+}
+
+/* ---------- 7. 过程节点流 (Process Stages) ---------- */
+.il-stages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.il-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0.22rem 0.85rem;
+  border: 1.6px solid var(--il-ink);
+  border-radius: var(--il-r-pill);
+  background: var(--il-card);
+  color: var(--il-ink);
+  font: 700 0.88rem/1.2 var(--il-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.il-stage.is-done {
+  background: var(--il-ochre-l);
+}
+
+.il-stage.is-on,
+.il-stage[aria-pressed="true"] {
+  background: var(--il-yellow);
+  box-shadow: var(--il-shadow-btn);
+  font-weight: 800;
+}
+
+.il-stage-arrow {
+  width: 1.05rem;
+  height: 0;
+  border-top: 2px solid var(--il-ink);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.il-stage-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -5px;
+  border: 5px solid transparent;
+  border-left: 7px solid var(--il-ink);
+  border-right: 0;
+}
+
+/* ---------- 8. 观察记录槽与能量条 ---------- */
+.il-record {
+  background: #f8f2e5;
+  border: 1.4px solid var(--il-line);
+  border-radius: 0.7rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.il-record.is-filled {
+  border-color: var(--il-ink);
+  background: var(--il-card);
+}
+
+.il-record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 0.72rem;
+  background: #f5edda;
+  border-bottom: 1px solid var(--il-line);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.il-record-head span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--il-ink-2);
+}
+
+.il-record.is-filled .il-record-head span {
+  color: var(--il-ok);
+}
+
+.il-record-empty {
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  color: var(--il-ink-3);
+  font-size: 0.86rem;
+  background:
+    linear-gradient(#c6b9a1, #c6b9a1) center calc(50% - 14px) / 16px 1.5px no-repeat,
+    linear-gradient(#c6b9a1, #c6b9a1) center calc(50% - 14px) / 1.5px 16px no-repeat;
+  padding-top: 28px;
+}
+
+.il-energy-dock {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--il-cream);
+  border: 1.6px solid var(--il-ink);
+  border-radius: var(--il-r-ctrl);
+  box-shadow: var(--il-shadow-btn);
+}
+
+.il-ebars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  width: 13.5rem;
+}
+
+.il-ebar {
+  min-height: 1.65rem;
+  border-radius: 6px;
+  border: 1.4px solid var(--il-ink);
+  background: var(--il-card);
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--il-ink-2);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.il-ebar.is-lit {
+  background: var(--il-yellow);
+  color: var(--il-ink);
+}
+
+/* ---------- 9. 课堂底栏提问条 ---------- */
+.il-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  padding: 0.78rem 1.2rem;
+  background: #f6efde;
+  border-top: 2px solid var(--il-ink);
+  position: relative;
+}
+
+.il-footer-bar.il-hatched::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  height: 5px;
+  background: var(--il-hatch);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.il-question {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.62rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.il-q-badge {
+  border-radius: var(--il-r-pill);
+  background: var(--il-ink);
+  color: var(--il-cream);
+  padding: 0.18rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.il-question p {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ---------- 10. 证据判读题与反馈卡 ---------- */
+.il-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.il-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.58rem 0.85rem;
+  border: 1.8px solid var(--il-ink);
+  border-radius: 0.85rem;
+  background: var(--il-card);
+  box-shadow: var(--il-shadow-btn);
+  font: 650 0.94rem/1.4 var(--il-sans);
+  color: var(--il-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.il-option b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--il-ink);
+  background: var(--il-cream);
+  font: 700 0.82rem/1 var(--il-mono);
+  flex-shrink: 0;
+}
+
+.il-option:hover {
+  background: #f9efda;
+}
+
+.il-option.is-selected {
+  background: var(--il-cream);
+}
+
+.il-option.is-correct {
+  background: var(--il-ok-bg);
+  border-color: var(--il-ok);
+}
+
+.il-option.is-wrong {
+  background: var(--il-warn-bg);
+  border-color: var(--il-warn);
+}
+
+.il-feedback {
+  border: 1.6px solid var(--il-ink);
+  border-left: 6px solid var(--il-yellow);
+  border-radius: 0.7rem;
+  background: var(--il-cream);
+  padding: 0.65rem 0.88rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.il-feedback.is-ok {
+  border-left-color: var(--il-ok);
+  background: var(--il-ok-bg);
+}
+
+.il-feedback.is-warn {
+  border-left-color: var(--il-warn);
+  background: var(--il-warn-bg);
+}
+
+/* ---------- 11. 教材溯源标签、引文与表格 ---------- */
+.il-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.56rem;
+  border-radius: var(--il-r-pill);
+  border: 1.4px solid var(--il-ink);
+  background: var(--il-cream);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--il-ink);
+}
+
+.il-tag.is-verified { background: var(--il-ok-bg); }
+.il-tag.is-model { background: var(--il-model-bg); }
+.il-tag.is-note { background: var(--il-info-bg); }
+.il-tag.is-pending { background: #f8e3c4; }
+
+.il-quote {
+  border: 1.6px solid var(--il-ink);
+  border-radius: 0.85rem;
+  padding: 0.68rem 0.85rem;
+  background: var(--il-paper-2);
+}
+
+.il-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1.5px solid var(--il-ink);
+}
+
+.il-table th,
+.il-table td {
+  border-right: 1.2px solid var(--il-ink);
+  border-bottom: 1.2px solid var(--il-ink);
+  padding: 0.48rem 0.62rem;
+  text-align: left;
+  background: var(--il-card);
+}
+
+.il-table th:last-child,
+.il-table td:last-child { border-right: 0; }
+.il-table tr:last-child td { border-bottom: 0; }
+
+.il-table th {
+  background: var(--il-cream);
+  font-weight: 800;
+}
+
+/* ---------- 12. 官网与宣传展台卡片（胶带标本卡） ---------- */
+.il-portal-card {
+  position: relative;
+  background: var(--il-card-portal);
+  border: 1.8px solid var(--il-ink-portal);
+  border-radius: 18px;
+  box-shadow: var(--il-shadow-paper);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--il-spring), box-shadow 0.3s ease;
+}
+
+.il-portal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--il-shadow-lift);
+}
+
+.il-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  margin-left: -48px;
+  z-index: 3;
+  background: rgba(243, 227, 192, 0.88);
+  box-shadow: 0 1px 2px rgba(80, 55, 20, 0.16);
+}
+
+.il-tape.is-sage { background: rgba(195, 212, 188, 0.88); }
+.il-tape.is-purple { background: rgba(222, 204, 224, 0.88); }
+.il-tape.is-terracotta { background: rgba(236, 208, 192, 0.88); }
+.il-tape.is-steel { background: rgba(220, 229, 239, 0.92); }
+
+.il-portal-media {
+  margin: 14px 14px 0;
+  border-radius: 12px;
+  border: 1.6px solid rgba(36, 27, 20, 0.7);
+  background: var(--il-field);
+  overflow: hidden;
+}
+
+.il-portal-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.il-portal-body h3 {
+  margin: 0;
+  font-family: var(--il-serif);
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--il-ink-portal);
+}
+
+.il-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+}
+
+.il-chip-list li {
+  font-size: 0.78rem;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--il-paper-portal);
+  border: 1px solid var(--il-line-soft);
+  color: var(--il-ink-2);
+  font-weight: 600;
+}
+
+/* ---------- 13. 侧边抽屉与轻提示 ---------- */
+.il-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 30, 22, 0.32);
+  z-index: 80;
+}
+
+.il-drawer {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(27rem, calc(100vw - 2rem));
+  background: var(--il-card);
+  border: 2px solid var(--il-ink);
+  border-radius: var(--il-r-card);
+  box-shadow: 6px 6px 0 var(--il-shadow-blue);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.il-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1.5px solid var(--il-line);
+  background: var(--il-paper-2);
+}
+
+.il-drawer-body {
+  padding: 1rem;
+  overflow: auto;
+  flex: 1;
+}
+
+.il-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2.2rem;
+  transform: translate(-50%, 12px);
+  background: var(--il-cream);
+  color: var(--il-ink);
+  border: 2px solid var(--il-ink);
+  box-shadow: 4px 4px 0 var(--il-ink);
+  border-radius: var(--il-r-pill);
+  padding: 0.5rem 1.15rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.il-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 14. 窄屏响应 (≤700px) 与减少动效 ---------- */
+@media (max-width: 700px) {
+  .il-topbar {
+    padding: 0.55rem 0.7rem;
+    gap: 0.45rem;
+  }
+  .il-step:not([aria-current="step"]):not(.is-current) span {
+    display: none;
+  }
+  .il-btn,
+  .il-option {
+    min-height: 44px;
+  }
+  .il-card {
+    box-shadow: 3px 4px 0 var(--il-shadow-blue);
+    border-radius: 0.9rem;
+  }
+  .il-drawer {
+    top: auto;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: auto;
+    max-height: 75dvh;
+  }
+}
+
+body.il-reduced *,
+body.il-reduced *::before,
+body.il-reduced *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .il-root *,
+  .il-root *::before,
+  .il-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

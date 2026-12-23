@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ink Lab UI · 纸墨课堂教具组件库 v1.0</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/ink-lab-ui.css" />
+  <style>
+    body { margin: 0; min-height: 100dvh; }
+    .doc-shell { max-width: 1240px; margin: 0 auto; padding: 26px 28px 80px; display: flex; flex-direction: column; gap: 42px; }
+    .doc-header {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px;
+      padding: 14px 24px; border-bottom: 2px solid var(--il-ink);
+      background: rgba(246, 239, 226, 0.94); backdrop-filter: blur(8px);
+    }
+    .doc-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+    .doc-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px; align-items: center; padding-top: 10px; }
+    .doc-hero h1 { margin: 12px 0 16px; font-family: var(--il-serif); font-size: clamp(38px, 4.8vw, 62px); line-height: 1.12; letter-spacing: 0.03em; }
+    .doc-hero p { margin: 0 0 22px; color: var(--il-ink-2); font-size: 1.02rem; line-height: 1.65; }
+    .doc-section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 86px; }
+    .doc-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1.5px solid var(--il-line); padding-bottom: 10px; }
+    .doc-sec-head h2 { margin: 0; font-family: var(--il-serif); font-size: 1.65rem; display: flex; align-items: center; gap: 12px; }
+    .doc-sec-no { font-family: var(--il-mono); font-size: 0.9rem; color: var(--il-ochre); border-top: 2px solid var(--il-ochre); padding-top: 2px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+    .swatch {
+      border: 1.6px solid var(--il-ink); border-radius: 12px; background: var(--il-card);
+      overflow: hidden; cursor: pointer; text-align: left; padding: 0; box-shadow: 2px 2px 0 var(--il-ink);
+      transition: transform 0.12s ease;
+    }
+    .swatch:active { transform: translate(2px, 2px); box-shadow: none; }
+    .swatch-color { height: 54px; border-bottom: 1.4px solid var(--il-ink); }
+    .swatch-info { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .swatch-info b { font-size: 0.84rem; color: var(--il-ink); }
+    .swatch-info code { font-family: var(--il-mono); font-size: 0.72rem; color: var(--il-ink-2); }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .demo-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .demo-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .mini-lab-shell {
+      border: 2px solid var(--il-ink); border-radius: 1.15rem; overflow: hidden;
+      background-color: var(--il-paper); background-image: var(--il-paper-grain);
+      box-shadow: var(--il-shadow-card);
+    }
+    .mini-lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; padding: 14px; }
+    .mini-svg-wrap { flex: 1; display: grid; place-items: center; padding: 12px; min-height: 230px; }
+    .code-box {
+      margin: 0; padding: 12px 14px; border-radius: 10px; border: 1.4px solid var(--il-line);
+      background: #231e16; color: #f7f2e7; font-family: var(--il-mono); font-size: 0.78rem;
+      overflow-x: auto; line-height: 1.55;
+    }
+    @media (max-width: 900px) {
+      .doc-hero, .demo-grid-2, .demo-grid-3, .mini-lab-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .doc-shell { padding: 16px 14px 64px; gap: 28px; }
+      .doc-header { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body class="il-root il-portal-bg">
+  <!-- 顶部导航 -->
+  <header class="doc-header">
+    <a class="il-brand" href="#top" data-il-flask>
+      <span>Ink Lab UI · 纸墨教具组件库</span>
+    </a>
+    <span class="il-status-pill">v1.0 · 零依赖</span>
+    <nav class="doc-nav" aria-label="组件分区导航">
+      <a class="il-btn il-btn-sm" href="#tokens">色光代币</a>
+      <a class="il-btn il-btn-sm" href="#controls">控件与步骤</a>
+      <a class="il-btn il-btn-sm" href="#workbench">真机拼装</a>
+      <a class="il-btn il-btn-sm" href="#quiz">判读与溯源</a>
+      <a class="il-btn il-btn-sm" href="#portal">官网胶带卡</a>
+      <button class="il-btn il-btn-sm" type="button" data-il-reduced-toggle aria-pressed="false">减少动效</button>
+      <button class="il-btn il-btn-sm il-btn-primary" type="button" id="openDrawerBtn">用法与抽屉</button>
+    </nav>
+  </header>
+
+  <main id="top" class="doc-shell">
+    <!-- 首屏总览 -->
+    <section class="doc-hero">
+      <div>
+        <span class="il-eyebrow">百乐的课堂教具 · UNIFIED DESIGN SYSTEM</span>
+        <h1>
+          一套统一全站的<br />
+          <span class="il-highlight-title">纸墨教具 UI 组件库</span>
+        </h1>
+        <p>
+          提炼自《质壁分离》《物质运输》《细胞呼吸》《细胞的衰老与死亡》与官网 <code>lab.brin666.site</code>。
+          一套代码同时覆盖<strong>课堂交互工作台</strong>、<strong>官网展台胶带卡</strong>与<strong>宣传片机读代币</strong>，告别每课重复复制 CSS。
+        </p>
+        <div class="demo-row">
+          <a class="il-btn il-btn-ink" href="#workbench">体验迷你真机拼装 ↓</a>
+          <button class="il-btn il-btn-ghost" type="button" id="copyImportBtn">复制一键引入代码</button>
+        </div>
+      </div>
+
+      <!-- 右侧：组件库速览卡 -->
+      <article class="il-portal-card">
+        <div class="il-tape is-sage" aria-hidden="true"></div>
+        <div class="il-portal-media" style="padding: 16px;">
+          <div class="il-steps" style="justify-content: flex-start; margin-bottom: 12px;">
+            <span class="il-step is-past"><b>1</b><span>代币</span></span>
+            <span class="il-step is-current"><b>2</b><span>组件</span></span>
+            <span class="il-step"><b>3</b><span>入库</span></span>
+          </div>
+          <pre class="code-box">&lt;link rel="stylesheet" href="./ink-lab-ui/tokens.css"&gt;
+&lt;link rel="stylesheet" href="./ink-lab-ui/ink-lab-ui.css"&gt;
+&lt;script src="./ink-lab-ui/ink-lab-ui.js"&gt;&lt;/script&gt;
+&lt;script&gt;InkLabUI.init();&lt;/script&gt;</pre>
+        </div>
+        <div class="il-portal-body">
+          <span class="il-meta">4 个核心文件 · 零构建依赖 · 兼容离线 HTML</span>
+          <h3>网页 / 3D 教具 / 宣传片同源</h3>
+          <ul class="il-chip-list">
+            <li>tokens.json</li>
+            <li>tokens.css</li>
+            <li>ink-lab-ui.css</li>
+            <li>ink-lab-ui.js</li>
+            <li>≤700px 窄屏适配</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- 01 色光与纸墨代币 -->
+    <section id="tokens" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">01</span>纸墨色库与语义代币</h2>
+        <span class="il-meta">点击任意色块直接复制 CSS 变量</span>
+      </div>
+      <div class="swatch-grid" id="swatchGrid"></div>
+    </section>
+
+    <!-- 02 按钮、步骤条、分段器、过程节点 -->
+    <section id="controls" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">02</span>核心交互控件（全状态可点击）</h2>
+        <span class="il-meta">墨线 1.6–2px · 偏移实影按压归零</span>
+      </div>
+
+      <div class="il-card">
+        <div class="il-card-head">
+          <h3>步骤导航胶囊（il-steps）</h3>
+          <span class="il-meta" id="stepStatusMeta">当前：第 3 步 · 吞噬近景</span>
+        </div>
+        <div class="il-steps" data-il-interactive id="demoSteps">
+          <button class="il-step is-past" type="button"><b>1</b><span>衰老观察</span></button>
+          <button class="il-step is-past" type="button"><b>2</b><span>死亡对照</span></button>
+          <button class="il-step is-current" type="button" aria-current="step"><b>3</b><span>吞噬近景</span></button>
+          <button class="il-step" type="button"><b>4</b><span>证据判读</span></button>
+          <button class="il-step" type="button" disabled><b>5</b><span>未解锁示例</span></button>
+        </div>
+      </div>
+
+      <div class="demo-grid-2">
+        <div class="il-card">
+          <div class="il-card-head">
+            <h3>触感按钮体系（il-btn）</h3>
+            <span class="il-meta">按下时偏移阴影归零</span>
+          </div>
+          <div class="demo-row">
+            <button class="il-btn il-btn-primary" type="button" onclick="InkLabUI.showToast('主操作：进入下一阶段')">进入判读 →</button>
+            <button class="il-btn" type="button" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')==='true'?'false':'true')" aria-pressed="true">标注（开关）</button>
+            <button class="il-btn" type="button" onclick="InkLabUI.showToast('已复位视角')">复位视角</button>
+            <button class="il-btn" type="button" disabled>禁用状态</button>
+          </div>
+          <div class="demo-row" style="margin-top: 6px;">
+            <button class="il-btn il-btn-ink" type="button" onclick="InkLabUI.showToast('官网深墨主按钮')">打开教具 ↗</button>
+            <button class="il-btn il-btn-ghost" type="button" onclick="InkLabUI.showToast('官网线框次按钮')">课上怎么用</button>
+            <span class="il-status-pill il-live">自动演示中</span>
+          </div>
+        </div>
+
+        <div class="il-card">
+          <div class="il-card-head">
+            <h3>分段切换器与过程节点流</h3>
+            <span class="il-meta" id="segReadout">视角：观察剖面 · 倍速：1×</span>
+          </div>
+          <div class="demo-row">
+            <div class="il-seg" id="demoViewSeg">
+              <button type="button" aria-pressed="true" class="is-on">观察剖面</button>
+              <button type="button" aria-pressed="false">完整外观</button>
+              <button type="button" aria-pressed="false">正面</button>
+            </div>
+            <div class="il-seg" id="demoSpeedSeg">
+              <button type="button" aria-pressed="false">0.5×</button>
+              <button type="button" aria-pressed="true" class="is-on">1×</button>
+              <button type="button" aria-pressed="false">2×</button>
+            </div>
+          </div>
+          <div class="il-stages" style="margin-top: 6px;" id="demoStages">
+            <button class="il-stage is-done" type="button">供体膜芽</button>
+            <span class="il-stage-arrow" aria-hidden="true"></span>
+            <button class="il-stage is-done" type="button">伪足包围</button>
+            <span class="il-stage-arrow" aria-hidden="true"></span>
+            <button class="il-stage is-on" type="button" aria-pressed="true">杯口收窄</button>
+            <span class="il-stage-arrow" aria-hidden="true"></span>
+            <button class="il-stage" type="button">杯口封闭</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 迷你真机教具工作台拼装演示 -->
+    <section id="workbench" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">03</span>迷你真机教具拼装示例（直接动手拖滑杆）</h2>
+        <span class="il-meta">验证顶栏 + 双层观察窗 + 滑杆 + 能量条 + 记录槽 + 底栏协同</span>
+      </div>
+
+      <div class="mini-lab-shell">
+        <!-- 顶栏 -->
+        <div class="il-topbar il-hatched">
+          <h3 class="il-topbar-title">细胞衰老与供氧观察（组件拼装示例）</h3>
+          <div class="il-steps" data-il-interactive>
+            <button class="il-step is-current" type="button" aria-current="step"><b>1</b><span>实时观察</span></button>
+            <button class="il-step" type="button"><b>2</b><span>并排对照</span></button>
+            <button class="il-step" type="button"><b>3</b><span>证据判读</span></button>
+          </div>
+          <div class="il-tools">
+            <button class="il-btn il-btn-sm" type="button" id="toggleLabelBtn" aria-pressed="true">标注</button>
+            <button class="il-btn il-btn-sm" type="button" id="miniResetBtn">重置</button>
+          </div>
+        </div>
+
+        <!-- 主工作区 -->
+        <div class="mini-lab-grid">
+          <div class="il-card">
+            <div class="il-card-head">
+              <h3>双层观察窗（il-card + il-viewport）</h3>
+              <span class="il-meta">同一细胞 · 1× 倍率</span>
+            </div>
+            <div class="il-viewport">
+              <div class="il-viewport-top">
+                <span class="il-window-tag" id="miniStageTag">年轻初态 · 0%</span>
+                <span class="il-meta">拖动下方滑杆观察胞体缩小与核增大</span>
+              </div>
+              <div class="mini-svg-wrap">
+                <svg id="miniCellSvg" viewBox="0 0 420 210" style="width: 100%; max-width: 420px; height: auto;">
+                  <!-- 地面接触投影 -->
+                  <ellipse cx="210" cy="182" rx="120" ry="12" fill="rgba(91,75,99,0.16)" />
+                  <!-- 细胞膜与胞质 -->
+                  <ellipse id="svgCellBody" cx="210" cy="106" rx="126" ry="68" fill="#f2e2bf" stroke="#392e2c" stroke-width="3.2" />
+                  <ellipse id="svgCellRim" cx="210" cy="106" rx="116" ry="59" fill="none" stroke="#d5ab74" stroke-width="5" />
+                  <!-- 内质网 -->
+                  <path id="svgER" d="M135 92 C142 64, 185 52, 232 62" fill="none" stroke="#668e82" stroke-width="8" stroke-linecap="round" />
+                  <!-- 线粒体 -->
+                  <ellipse cx="290" cy="118" rx="22" ry="11" transform="rotate(-18 290 118)" fill="#d78e73" stroke="#392e2c" stroke-width="2" />
+                  <!-- 细胞核（衰老时增大！） -->
+                  <circle id="svgNucleus" cx="204" cy="108" r="27" fill="#a975aa" stroke="#392e2c" stroke-width="2.6" />
+                  <circle id="svgNucleolus" cx="204" cy="108" r="8" fill="#ac538c" />
+                  <!-- 色素颗粒（衰老时浮现！） -->
+                  <g id="svgPigment" opacity="0">
+                    <circle cx="152" cy="130" r="4" fill="#8a5a33" />
+                    <circle cx="164" cy="138" r="3.2" fill="#8a5a33" />
+                    <circle cx="144" cy="142" r="3.5" fill="#8a5a33" />
+                    <circle cx="246" cy="134" r="3.6" fill="#8a5a33" />
+                  </g>
+                  <!-- 标注文字 -->
+                  <g id="svgLabels" font-size="13" font-weight="700" fill="#231e16">
+                    <line x1="184" y1="90" x2="105" y2="48" stroke="#46392f" stroke-width="1.3" />
+                    <text x="64" y="52">细胞核</text>
+                    <line x1="300" y1="68" x2="342" y2="44" stroke="#46392f" stroke-width="1.3" />
+                    <text x="346" y="48">细胞膜</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="il-viewport-foot">
+                <div class="il-energy-dock">
+                  <strong style="font-size: 0.8rem;">代谢活性</strong>
+                  <div class="il-ebars" id="miniEnergyBars">
+                    <span class="il-ebar is-lit">高</span>
+                    <span class="il-ebar is-lit">中</span>
+                    <span class="il-ebar is-lit">强</span>
+                  </div>
+                </div>
+                <span class="il-meta" id="miniRatioNote">胞体 100% · 细胞核 100%</span>
+              </div>
+            </div>
+
+            <!-- 时间轴滑杆 -->
+            <div class="il-timeline">
+              <div class="il-range-group">
+                <label for="miniSlider">衰老进度</label>
+                <input class="il-range" id="miniSlider" type="range" min="0" max="100" value="0" data-il-output="#miniSliderVal" data-il-suffix="%" />
+                <span class="il-val" id="miniSliderVal">0%</span>
+                <div class="il-range-ends"><span>年轻端</span><span>衰老端</span></div>
+              </div>
+              <button class="il-btn il-btn-sm" type="button" id="miniPlayBtn">▶ 播放</button>
+            </div>
+          </div>
+
+          <!-- 右侧：观察记录槽 -->
+          <div class="il-card" style="justify-content: space-between;">
+            <div class="il-card-head">
+              <h3>观察记录</h3>
+              <span class="il-meta" id="recCount">0 / 2</span>
+            </div>
+            <div style="display: grid; gap: 10px; flex: 1;">
+              <div class="il-record" id="recSlot1">
+                <div class="il-record-head">年轻初态 <span id="recState1">未记录</span></div>
+                <div class="il-record-empty" id="recBody1">锁定后保存初态</div>
+              </div>
+              <div class="il-record" id="recSlot2">
+                <div class="il-record-head">衰老末态 <span id="recState2">未记录</span></div>
+                <div class="il-record-empty" id="recBody2">拖至 80% 以上保存</div>
+              </div>
+            </div>
+            <button class="il-btn il-btn-primary" type="button" id="lockRecBtn" style="width: 100%;">锁定并存当前状态</button>
+          </div>
+        </div>
+
+        <!-- 底栏提问条 -->
+        <div class="il-footer-bar il-hatched">
+          <div class="il-question">
+            <span class="il-q-badge">问题</span>
+            <p>衰老时，整个细胞体积和细胞核体积会一起变大吗？</p>
+            <button class="il-btn il-btn-sm" type="button" id="toggleAnsBtn">查看解析</button>
+          </div>
+          <button class="il-btn il-btn-primary" type="button" onclick="InkLabUI.showToast('已进入下一环节')">进入死亡对照 →</button>
+          <div class="il-feedback" id="miniAnswerBox" hidden style="flex-basis: 100%; margin-top: 4px;">
+            <strong>解析：</strong>不会一起变大。细胞衰老时，细胞水分减少、<strong>细胞整体体积变小</strong>，但<strong>细胞核体积反而增大</strong>，核膜内折、染色质收缩。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 证据判读题 + 教材溯源 + 表格 -->
+    <section id="quiz" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">04</span>证据判读、教材溯源与对比表</h2>
+        <span class="il-meta">直接点选选项测试对错反馈</span>
+      </div>
+
+      <div class="demo-grid-2">
+        <div class="il-card">
+          <div class="il-card-head">
+            <h3>证据判读题（il-options + il-feedback）</h3>
+            <span class="il-tag is-verified">依据教材整理</span>
+          </div>
+          <p style="margin: 0; font-weight: 700;">在巨噬细胞清除凋亡小体时，哪一帧可以确认吞噬体已完全与外界断开？</p>
+          <div class="il-options" id="demoQuiz">
+            <button class="il-option" type="button" data-ok="false"><b>A</b> 伪足刚开始贴近凋亡小体膜面时</button>
+            <button class="il-option" type="button" data-ok="true"><b>B</b> 吞噬杯杯口纵剖完全闭合、膜颈断开后</button>
+            <button class="il-option" type="button" data-ok="false"><b>C</b> 只要凋亡小体靠近细胞膜就会自动进入</button>
+          </div>
+          <div class="il-feedback" id="quizFeedback" hidden></div>
+        </div>
+
+        <div class="il-card">
+          <div class="il-card-head">
+            <h3>教材溯源卡与定性对比表</h3>
+            <div class="demo-row" style="gap: 6px;">
+              <span class="il-tag is-verified">教材定位</span>
+              <span class="il-tag is-model">定性模型</span>
+              <span class="il-tag is-note">课标 2.1.3</span>
+            </div>
+          </div>
+          <div class="il-quote">
+            <div style="font-size: 0.78rem; color: var(--il-ink-2); font-weight: 700; margin-bottom: 4px;">人教版必修1 · 第6章第3节 · P123</div>
+            <p style="margin: 0; font-weight: 600; font-size: 0.92rem; line-height: 1.55;">
+              衰老细胞的细胞水分减少、细胞萎缩、体积变小，而细胞核的体积增大、核膜内折、染色质收缩、染色加深。
+            </p>
+          </div>
+          <table class="il-table">
+            <thead>
+              <tr><th>比较项目</th><th>细胞凋亡</th><th>细胞坏死</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>基因调控</strong></td><td>基因决定的程序性死亡</td><td>不利因素引起的被动死亡</td></tr>
+              <tr><td><strong>膜完整性</strong></td><td>形成完整凋亡小体，不引发炎症</td><td>细胞膜破裂，内容物外溢</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 官网与宣传展台卡片 -->
+    <section id="portal" class="doc-section">
+      <div class="doc-sec-head">
+        <h2><span class="doc-sec-no">05</span>官网展台与宣传视频同源卡片（胶带标本卡）</h2>
+        <span class="il-meta">与 lab.brin666.site 及新版纸墨宣传片共用同一套卡片语法</span>
+      </div>
+
+      <div class="demo-grid-3">
+        <article class="il-portal-card">
+          <div class="il-tape is-purple" aria-hidden="true"></div>
+          <div class="il-portal-media" style="padding: 18px; min-height: 120px; display: grid; place-items: center;">
+            <span class="il-highlight-title" style="font-size: 1.5rem;">01 · 质壁分离</span>
+          </div>
+          <div class="il-portal-body">
+            <span class="il-meta">生物 · 植物细胞</span>
+            <h3>质壁分离与复原</h3>
+            <ul class="il-chip-list"><li>显微视野</li><li>滴加蔗糖</li><li>三图对照</li></ul>
+            <button class="il-btn il-btn-ink" type="button" style="background: #5a2758; align-self: flex-start;" onclick="InkLabUI.showToast('卡片主题：质壁分离紫')">打开教具 ↗</button>
+          </div>
+        </article>
+
+        <article class="il-portal-card">
+          <div class="il-tape is-terracotta" aria-hidden="true"></div>
+          <div class="il-portal-media" style="padding: 18px; min-height: 120px; display: grid; place-items: center;">
+            <span class="il-highlight-title" style="font-size: 1.5rem;">04 · 细胞呼吸</span>
+          </div>
+          <div class="il-portal-body">
+            <span class="il-meta">生物 · 能量代谢</span>
+            <h3>细胞呼吸的原理和应用</h3>
+            <ul class="il-chip-list"><li>氧气调节</li><li>能量条联动</li><li>线粒体嵴</li></ul>
+            <button class="il-btn il-btn-ink" type="button" style="align-self: flex-start;" onclick="InkLabUI.showToast('卡片主题：细胞呼吸陶红')">打开教具 ↗</button>
+          </div>
+        </article>
+
+        <article class="il-portal-card">
+          <div class="il-tape is-sage" aria-hidden="true"></div>
+          <div class="il-portal-media" style="padding: 18px; min-height: 120px; display: grid; place-items: center;">
+            <span class="il-highlight-title il-hl-sage" style="font-size: 1.5rem;">05 · 细胞衰老</span>
+          </div>
+          <div class="il-portal-body">
+            <span class="il-meta">生物 · 生命历程</span>
+            <h3>细胞的衰老与死亡</h3>
+            <ul class="il-chip-list"><li>衰老观察</li><li>同倍率对照</li><li>吞噬杯纵剖</li></ul>
+            <button class="il-btn il-btn-ink" type="button" style="background: #33472f; align-self: flex-start;" onclick="InkLabUI.showToast('卡片主题：衰老青绿')">打开教具 ↗</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 侧边说明抽屉 -->
+  <div class="il-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="il-drawer" id="guideDrawer" role="dialog" aria-modal="true" aria-label="组件库接入指南" hidden>
+    <div class="il-drawer-head">
+      <strong style="font-size: 1.05rem;">接入指南与工作流约定</strong>
+      <button class="il-btn il-btn-sm" type="button" id="closeDrawerBtn">关闭</button>
+    </div>
+    <div class="il-drawer-body" style="display: flex; flex-direction: column; gap: 14px; font-size: 0.9rem; line-height: 1.6;">
+      <p style="margin: 0;"><strong>1. 新建教具直接引入：</strong>把 <code>tokens.css</code>、<code>ink-lab-ui.css</code>、<code>ink-lab-ui.js</code> 放进项目即可，无需 npm 构建，支持直接双击离线 HTML 打开。</p>
+      <p style="margin: 0;"><strong>2. 宣传视频与封面复用：</strong>Python/Node 渲染脚本直接读取 <code>tokens.json</code>，自动与官网、教具保持 100% 同一套纸色、墨线与和纸胶带配色。</p>
+      <p style="margin: 0;"><strong>3. 窄屏 ≤700px 约束：</strong>所有核心按钮自动保证 ≥44px 点击热区，非当前步骤自动收起文字只留圆编号，避免手机端横向溢出。</p>
+      <div class="il-feedback is-ok">
+        本组件库已按 MIT 协议开源（<code>brin666/ink-lab-ui-skill</code>），可直接引入 <code>assets/</code> 或配合根目录 <code>SKILL.md</code> 交给 AI 编程助手复用。
+      </div>
+    </div>
+  </aside>
+
+  <script src="../assets/ink-lab-ui.js"></script>
+  <script>
+    InkLabUI.init();
+
+    // 1. 渲染代币色卡
+    const SWATCHES = [
+      ["工作台纸底", "--il-paper", "#f7f2e7"],
+      ["官网暖纸底", "--il-paper-portal", "#f6efe2"],
+      ["卡片表面", "--il-card", "#fffaf0"],
+      ["观察窗底", "--il-field", "#f3eddf"],
+      ["奶油辅助块", "--il-cream", "#fff4d6"],
+      ["主墨线", "--il-ink", "#231e16"],
+      ["次级墨色", "--il-ink-2", "#5b4d3f"],
+      ["操作黄胶囊", "--il-yellow", "#f4b829"],
+      ["暖赭强调", "--il-ochre", "#c98a1b"],
+      ["高亮笔触", "--il-ochre-l", "#f3e3c0"],
+      ["植物/衰老绿", "--il-sage", "#486344"],
+      ["和纸青绿", "--il-sage-l", "#c3d4bc"],
+      ["细胞核紫", "--il-purple", "#8e3f8c"],
+      ["线粒体陶红", "--il-terracotta", "#ba6b62"],
+    ];
+    const grid = document.getElementById("swatchGrid");
+    SWATCHES.forEach(([name, cssVar, hex]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "swatch";
+      btn.innerHTML = `<div class="swatch-color" style="background:${hex}"></div><div class="swatch-info"><b>${name}</b><code>var(${cssVar})</code><code>${hex}</code></div>`;
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(`var(${cssVar})`).catch(() => {});
+        InkLabUI.showToast(`已复制 var(${cssVar}) (${hex})`);
+      });
+      grid.appendChild(btn);
+    });
+
+    // 2. 步骤与分段器状态联动
+    document.getElementById("demoSteps").addEventListener("il:step", (e) => {
+      document.getElementById("stepStatusMeta").textContent = `当前：第 ${e.detail.index + 1} 步 · ${e.detail.label.replace(/^\d+/, "")}`;
+    });
+    let curView = "观察剖面", curSpd = "1×";
+    const syncSegText = () => { document.getElementById("segReadout").textContent = `视角：${curView} · 倍速：${curSpd}`; };
+    document.getElementById("demoViewSeg").addEventListener("il:change", (e) => { curView = e.detail.value; syncSegText(); });
+    document.getElementById("demoSpeedSeg").addEventListener("il:change", (e) => { curSpd = e.detail.value; syncSegText(); });
+
+    // 过程节点流点击切换
+    const stageBar = document.getElementById("demoStages");
+    stageBar.addEventListener("click", (e) => {
+      const b = e.target.closest(".il-stage");
+      if (!b) return;
+      const all = Array.from(stageBar.querySelectorAll(".il-stage"));
+      const idx = all.indexOf(b);
+      all.forEach((s, i) => {
+        s.classList.toggle("is-done", i < idx);
+        s.classList.toggle("is-on", i === idx);
+        s.setAttribute("aria-pressed", String(i === idx));
+      });
+    });
+
+    // 3. 迷你真机教具滑杆联动
+    const slider = document.getElementById("miniSlider");
+    const cellBody = document.getElementById("svgCellBody");
+    const cellRim = document.getElementById("svgCellRim");
+    const nucleus = document.getElementById("svgNucleus");
+    const nucleolus = document.getElementById("svgNucleolus");
+    const pigment = document.getElementById("svgPigment");
+    const stageTag = document.getElementById("miniStageTag");
+    const ratioNote = document.getElementById("miniRatioNote");
+    const ebars = Array.from(document.querySelectorAll("#miniEnergyBars .il-ebar"));
+
+    function updateMiniCell(pct) {
+      const u = pct / 100;
+      const bodyScale = 1 - 0.24 * u;
+      const nucR = 27 + 14 * u;
+      cellBody.setAttribute("rx", (126 * bodyScale).toFixed(1));
+      cellBody.setAttribute("ry", (68 * bodyScale).toFixed(1));
+      cellRim.setAttribute("rx", (116 * bodyScale).toFixed(1));
+      cellRim.setAttribute("ry", (59 * bodyScale).toFixed(1));
+      nucleus.setAttribute("r", nucR.toFixed(1));
+      nucleolus.setAttribute("r", (8 + 3 * u).toFixed(1));
+      pigment.setAttribute("opacity", Math.max(0, (u - 0.25) / 0.75).toFixed(2));
+      stageTag.textContent = pct < 25 ? `年轻初态 · ${pct}%` : (pct < 75 ? `衰老进程中 · ${pct}%` : `衰老末态 · ${pct}%`);
+      ratioNote.textContent = `胞体 ${Math.round(bodyScale * 100)}% · 细胞核 ${Math.round((nucR / 27) * 100)}%`;
+      const litCount = pct < 35 ? 3 : (pct < 70 ? 2 : 1);
+      ebars.forEach((b, i) => b.classList.toggle("is-lit", i < litCount));
+    }
+    slider.addEventListener("input", () => updateMiniCell(Number(slider.value)));
+
+    // 自动播放
+    let playTimer = null;
+    const playBtn = document.getElementById("miniPlayBtn");
+    playBtn.addEventListener("click", () => {
+      if (playTimer) {
+        clearInterval(playTimer); playTimer = null; playBtn.textContent = "▶ 播放"; return;
+      }
+      playBtn.textContent = "❚❚ 暂停";
+      if (Number(slider.value) >= 100) slider.value = 0;
+      playTimer = setInterval(() => {
+        const next = Math.min(100, Number(slider.value) + 2);
+        slider.value = next;
+        InkLabUI.syncRange(slider);
+        updateMiniCell(next);
+        if (next >= 100) { clearInterval(playTimer); playTimer = null; playBtn.textContent = "▶ 重播"; }
+      }, 60);
+    });
+
+    // 标注开关、记录槽锁定、重置与答案切换
+    document.getElementById("toggleLabelBtn").addEventListener("click", (e) => {
+      const next = e.currentTarget.getAttribute("aria-pressed") !== "true";
+      e.currentTarget.setAttribute("aria-pressed", String(next));
+      document.getElementById("svgLabels").style.display = next ? "" : "none";
+    });
+    let saved1 = false, saved2 = false;
+    function syncRecCount() { document.getElementById("recCount").textContent = `${(saved1?1:0)+(saved2?1:0)} / 2`; }
+    document.getElementById("lockRecBtn").addEventListener("click", () => {
+      const v = Number(slider.value);
+      if (v <= 30) {
+        saved1 = true;
+        document.getElementById("recSlot1").classList.add("is-filled");
+        document.getElementById("recState1").textContent = "已保存";
+        document.getElementById("recBody1").className = "";
+        document.getElementById("recBody1").style.cssText = "padding:14px;font-size:.84rem;color:var(--il-ink);font-weight:700;";
+        document.getElementById("recBody1").textContent = `初态快照（进度 ${v}%）：胞体饱满，核比例正常`;
+        InkLabUI.showToast("已保存「年轻初态」观察记录");
+      } else if (v >= 70) {
+        saved2 = true;
+        document.getElementById("recSlot2").classList.add("is-filled");
+        document.getElementById("recState2").textContent = "已保存";
+        document.getElementById("recBody2").className = "";
+        document.getElementById("recBody2").style.cssText = "padding:14px;font-size:.84rem;color:var(--il-ink);font-weight:700;";
+        document.getElementById("recBody2").textContent = `末态快照（进度 ${v}%）：胞体缩小，细胞核明显增大`;
+        InkLabUI.showToast("已保存「衰老末态」观察记录");
+      } else {
+        InkLabUI.showToast("请先拖到 ≤30% 存初态，或 ≥70% 存末态");
+      }
+      syncRecCount();
+    });
+    document.getElementById("miniResetBtn").addEventListener("click", () => {
+      if (playTimer) { clearInterval(playTimer); playTimer = null; playBtn.textContent = "▶ 播放"; }
+      slider.value = 0; InkLabUI.syncRange(slider); updateMiniCell(0);
+      saved1 = saved2 = false; syncRecCount();
+      ["1","2"].forEach((k) => {
+        document.getElementById("recSlot"+k).classList.remove("is-filled");
+        document.getElementById("recState"+k).textContent = "未记录";
+        const b = document.getElementById("recBody"+k);
+        b.className = "il-record-empty"; b.removeAttribute("style");
+        b.textContent = k === "1" ? "锁定后保存初态" : "拖至 80% 以上保存";
+      });
+      InkLabUI.showToast("已重置观察台");
+    });
+    document.getElementById("toggleAnsBtn").addEventListener("click", () => {
+      const box = document.getElementById("miniAnswerBox");
+      box.hidden = !box.hidden;
+    });
+
+    // 4. 证据判读交互
+    const quiz = document.getElementById("demoQuiz");
+    const qFb = document.getElementById("quizFeedback");
+    quiz.addEventListener("click", (e) => {
+      const opt = e.target.closest(".il-option");
+      if (!opt) return;
+      quiz.querySelectorAll(".il-option").forEach((o) => o.classList.remove("is-correct", "is-wrong", "is-selected"));
+      const ok = opt.dataset.ok === "true";
+      opt.classList.add(ok ? "is-correct" : "is-wrong");
+      qFb.hidden = false;
+      qFb.className = "il-feedback " + (ok ? "is-ok" : "is-warn");
+      qFb.innerHTML = ok
+        ? "<strong>判断正确：</strong>在纵剖视图中，只有当吞噬杯杯口闭合、膜颈彻底断开，凋亡小体才真正进入胞内吞噬体。"
+        : "<strong>再看看证据帧：</strong>此时膜口仍与细胞外相通，回到「杯口封闭」步骤再观察一次膜颈变化。";
+    });
+
+    // 5. 抽屉与复制代码
+    const drawer = document.getElementById("guideDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const setDrawer = (open) => { drawer.hidden = !open; backdrop.hidden = !open; };
+    document.getElementById("openDrawerBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", () => setDrawer(false));
+    document.getElementById("copyImportBtn").addEventListener("click", () => {
+      const snippet = '<link rel="stylesheet" href="./ink-lab-ui/tokens.css">\n<link rel="stylesheet" href="./ink-lab-ui/ink-lab-ui.css">\n<script src="./ink-lab-ui/ink-lab-ui.js"><\/script>\n<script>InkLabUI.init();<\/script>';
+      navigator.clipboard?.writeText(snippet).catch(() => {});
+      InkLabUI.showToast("已复制 4 行一键引入代码");
+    });
+  </script>
+</body>
+</html>
